@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>UAS Kelas 4 SD — Ujian Online & Dashboard Guru</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAS Kelas 4 SD — Ujian Online &amp; Panel Guru</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -24,140 +24,128 @@
       }
     };
   </script>
-  <style>
-    body {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    input, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
 
-  <!-- ==================== HALAMAN 1: LOGIN ==================== -->
-  <section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      <div class="lg:col-span-6 bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-800 text-white p-7 sm:p-10 flex flex-col justify-between">
+  <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+  <section id="loginView" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Panel Kiri -->
+      <div class="md:col-span-6 bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-800 text-white p-7 sm:p-9 flex flex-col justify-between">
         <div>
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white/15 tracking-wide uppercase">
             UAS Kelas 4 SD • Terpadu
           </span>
           <h1 class="mt-4 text-2xl sm:text-3xl font-extrabold leading-tight">
-            Portal Ujian Akhir Semester Online & Panel Guru
+            Portal Ujian Akhir Semester Online &amp; Panel Guru
           </h1>
-          <p class="mt-3 text-indigo-100 text-sm sm:text-base leading-relaxed">
-            Mencakup soal dari dokumen <strong>IPAS</strong>, <strong>Matematika</strong>, <strong>Bahasa Sunda</strong>,
-            <strong>Pendidikan Pancasila</strong>, dan <strong>PJOK</strong>.
+          <p class="mt-3 text-brand-100 text-sm leading-relaxed">
+            Mencakup soal dari dokumen IPAS, Matematika, Bahasa Sunda, Pendidikan Pancasila, dan PJOK.
           </p>
 
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
-              <div class="font-bold">Durasi & Minimal Selesai</div>
-              <div class="text-indigo-100 mt-0.5">60 Menit • Min. 50 Menit</div>
+          <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+              <div class="font-bold text-white">Durasi &amp; Minimal Selesai</div>
+              <div class="text-brand-100 mt-1">60 Menit • Min. 50 Menit</div>
             </div>
-            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
-              <div class="font-bold">Lanjut Otomatis</div>
-              <div class="text-indigo-100 mt-0.5">Simpan Progres Saat Keluar</div>
+            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+              <div class="font-bold text-white">Lanjut Otomatis</div>
+              <div class="text-brand-100 mt-1">Simpan Progres Saat Keluar</div>
             </div>
           </div>
         </div>
 
-        <div class="mt-8 pt-4 border-t border-white/15 text-xs text-indigo-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="mt-8 pt-4 border-t border-white/15 text-xs text-brand-100 flex items-center justify-between gap-2">
           <span>Login Langsung dari Google Sheet</span>
-          <span class="font-mono bg-black/20 px-2.5 py-1 rounded-lg">1TOWxeg...EiOgk</span>
+          <span class="font-mono text-[11px] bg-white/10 px-2 py-0.5 rounded">1NII1q5...6d9Yc</span>
         </div>
       </div>
 
-      <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
-        <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 font-extrabold flex items-center justify-center text-sm border border-brand-100">
-          4 SD
+      <!-- Panel Kanan: Form Login -->
+      <div class="md:col-span-6 p-7 sm:p-9 flex flex-col justify-center">
+        <div class="mb-6">
+          <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center font-extrabold text-lg mb-3">
+            4 SD
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Masuk ke Sistem Ujian</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Gunakan Peserta Ujian sebagai Username dan Kode sebagai Password sesuai Sheet 1.
+          </p>
         </div>
-        <h2 class="mt-4 text-2xl font-bold text-slate-900">Masuk ke Sistem Ujian</h2>
-        <p class="mt-1 text-sm text-slate-500">
-          Gunakan <span class="font-semibold text-slate-700">Peserta Ujian</span> sebagai Username dan <span class="font-semibold text-slate-700">Kode</span> sebagai Password sesuai Sheet 1.
-        </p>
 
-        <form id="loginForm" class="mt-6 space-y-4">
+        <form id="loginForm" class="space-y-4">
           <div>
-            <label for="usernameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            <label for="usernameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
               Username (Peserta Ujian)
             </label>
             <input
               id="usernameInput"
               type="text"
-              autocomplete="username"
-              placeholder="Masukkan Username dari Sheet 1"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-sm sm:text-base uppercase"
               required
+              autocomplete="username"
+              placeholder="Contoh: BRAYEN atau GURU"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition text-sm uppercase"
             />
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label for="passwordInput" class="block text-sm font-semibold text-slate-700">
+              <label for="passwordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
                 Password / Kode
               </label>
-              <button
-                type="button"
-                id="togglePasswordBtn"
-                class="text-xs font-semibold text-brand-600 hover:text-brand-800"
-              >
+              <button type="button" id="togglePasswordBtn" class="text-xs font-semibold text-brand-600 hover:text-brand-800">
                 Tampilkan
               </button>
             </div>
             <input
               id="passwordInput"
               type="password"
-              autocomplete="current-password"
-              placeholder="Masukkan Kode dari Sheet 1"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-sm sm:text-base uppercase"
               required
+              autocomplete="current-password"
+              placeholder="Masukkan Kode / Password"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none transition text-sm"
             />
           </div>
 
-          <div id="loginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-medium"></div>
+          <div id="loginError" class="hidden text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></div>
 
           <button
-            id="loginBtn"
             type="submit"
-            class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2"
+            id="loginBtn"
+            class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-brand-600/25 transition flex items-center justify-center gap-2"
           >
             <span>Login</span>
-            <span>→</span>
+            <span>&rarr;</span>
           </button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- ==================== HALAMAN ADMIN / GURU ==================== -->
-  <section id="adminView" class="hidden flex-1 flex-col">
-    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- ==================== 2. HALAMAN ADMIN / GURU ==================== -->
+  <section id="adminView" class="hidden min-h-screen bg-slate-100 pb-12">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">
             Panel Admin / Guru
           </span>
-          <h1 class="mt-1 text-base sm:text-xl font-extrabold text-slate-900">
-            Pengaturan Mata Pelajaran & Live Tracking Ujian
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+            Pengaturan Mata Pelajaran &amp; Live Tracking Ujian
           </h1>
         </div>
         <div class="flex items-center gap-2.5">
           <button
-            id="refreshTrackingBtn"
             type="button"
-            class="px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs sm:text-sm transition"
+            id="refreshTrackingBtn"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
           >
             Refresh Data
           </button>
           <button
-            id="adminLogoutBtn"
             type="button"
-            class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition"
+            id="adminLogoutBtn"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition"
           >
             Keluar
           </button>
@@ -165,11 +153,12 @@
       </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+      <!-- Pengaturan Mata Pelajaran -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Status Mata Pelajaran Ujian</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Status Mata Pelajaran Ujian</h2>
             <p class="text-xs sm:text-sm text-slate-500">
               Siswa hanya akan melihat dan mengerjakan mata pelajaran yang diaktifkan di bawah ini.
             </p>
@@ -179,45 +168,46 @@
 
         <div id="subjectToggleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
 
-        <div class="mt-4 flex justify-end">
+        <div class="mt-5 flex justify-end">
           <button
-            id="saveSubjectsBtn"
             type="button"
-            class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow transition"
+            id="saveSubjectsBtn"
+            class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-sm transition"
           >
             Simpan Pengaturan Mapel
           </button>
         </div>
       </div>
 
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <!-- Live Tracking Peserta -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-900">Live Tracking Peserta Ujian</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Live Tracking Peserta Ujian</h2>
             <p class="text-xs sm:text-sm text-slate-500">
               Memantau peserta yang sudah masuk, sisa waktu, jumlah peringatan/status kecurangan, serta skor dan hasil ujian.
             </p>
           </div>
-          <span class="text-xs font-semibold text-slate-400">Otomatis diperbarui tiap 8 detik</span>
+          <span class="text-xs text-slate-400 font-medium">Otomatis diperbarui tiap 8 detik</span>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
-                <th class="py-3 px-3 font-bold">Nama Siswa</th>
-                <th class="py-3 px-3 font-bold">Status Ujian</th>
-                <th class="py-3 px-3 font-bold">Sisa Waktu</th>
-                <th class="py-3 px-3 font-bold">Peringatan</th>
-                <th class="py-3 px-3 font-bold">Status Kecurangan</th>
-                <th class="py-3 px-3 font-bold">Skor Benar</th>
-                <th class="py-3 px-3 font-bold">Nilai Akhir</th>
-                <th class="py-3 px-3 font-bold">Update</th>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px] tracking-wider">
+                <th class="py-3 px-3">Nama Siswa</th>
+                <th class="py-3 px-3">Status Ujian</th>
+                <th class="py-3 px-3">Sisa Waktu</th>
+                <th class="py-3 px-3">Peringatan</th>
+                <th class="py-3 px-3">Status Kecurangan</th>
+                <th class="py-3 px-3">Skor Benar</th>
+                <th class="py-3 px-3">Nilai Akhir</th>
+                <th class="py-3 px-3">Update</th>
               </tr>
             </thead>
             <tbody id="trackingTableBody" class="divide-y divide-slate-100">
               <tr>
-                <td colspan="8" class="py-6 text-center text-slate-400">Belum ada data peserta ujian.</td>
+                <td colspan="8" class="py-6 text-center text-slate-400">Memuat data peserta...</td>
               </tr>
             </tbody>
           </table>
@@ -226,63 +216,60 @@
     </main>
   </section>
 
-  <!-- ==================== HALAMAN 2: PETUNJUK UJIAN ==================== -->
-  <section id="instructionView" class="hidden flex-1 items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-9">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
+  <!-- ==================== 3. HALAMAN PETUNJUK UJIAN ==================== -->
+  <section id="instructionView" class="hidden min-h-screen items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-slate-200 p-7 sm:p-9">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
-            Petunjuk Pelaksanaan
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full">
+            Persiapan Peserta
           </span>
-          <h2 id="welcomeStudentTitle" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+          <h2 id="welcomeStudentTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
             Selamat Datang, Peserta
           </h2>
         </div>
-        <div class="text-right text-xs sm:text-sm text-slate-500">
-          <div>Durasi: <strong class="text-slate-800">60 Menit (Min. 50 Menit)</strong></div>
-          <div>Jumlah Soal Aktif: <strong id="totalQuestionsInfo" class="text-slate-800">0 Soal</strong></div>
-        </div>
-      </div>
-
-      <div id="resumeNoticeBox" class="hidden mt-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-900 p-4 text-xs sm:text-sm font-semibold">
-        Progres ujian sebelumnya ditemukan. Klik <strong>Lanjutkan Ujian</strong> untuk melanjutkan dari soal dan waktu terakhir Anda membuka halaman ujian.
-      </div>
-
-      <div class="mt-6 space-y-3.5 text-sm sm:text-base text-slate-700">
-        <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-          <span class="font-bold text-brand-700">1.</span>
-          <div>
-            <p>Mata pelajaran yang aktif saat ini: <strong id="activeSubjectsText" class="text-brand-700">-</strong>.</p>
-          </div>
-        </div>
-        <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-          <span class="font-bold text-brand-700">2.</span>
-          <p>Soal tampil <strong>satu soal per halaman</strong> secara acak per peserta. Gunakan tombol <strong>Sebelumnya</strong> dan <strong>Berikutnya</strong> untuk berpindah soal.</p>
-        </div>
-        <div class="flex gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
-          <span class="font-bold">3.</span>
-          <p><strong>Minimal Pengerjaan 50 Menit:</strong> Ujian baru bisa diselesaikan setelah waktu berjalan minimal <strong>50 menit</strong> (atau ketika waktu 60 menit habis).</p>
-        </div>
-        <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
-          <span class="font-bold text-brand-700">4.</span>
-          <p><strong>Peringatan & Lanjut Otomatis:</strong> Keluar/pindah tab akan memberi peringatan terus-menerus tanpa mengeluarkan peserta. Jika web tertutup/keluar, progres tersimpan dan dapat dilanjutkan dari posisi terakhir.</p>
-        </div>
-      </div>
-
-      <div id="instructionWarning" class="hidden mt-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-semibold"></div>
-
-      <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <button
+          type="button"
           id="logoutBtn"
-          type="button"
-          class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 border border-slate-200 transition"
         >
-          Keluar / Ganti Akun
+          Keluar
         </button>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+          <div class="text-xs text-slate-500 font-semibold">Waktu &amp; Syarat Selesai</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1">60 Menit (Min. 50 Menit)</div>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+          <div class="text-xs text-slate-500 font-semibold">Jumlah Soal Aktif</div>
+          <div id="totalQuestionsInfo" class="text-base font-extrabold text-slate-900 mt-1">- Soal</div>
+        </div>
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+          <div class="text-xs text-slate-500 font-semibold">Mata Pelajaran Aktif</div>
+          <div id="activeSubjectsText" class="text-xs font-bold text-brand-700 mt-1">-</div>
+        </div>
+      </div>
+
+      <div id="resumeNoticeBox" class="hidden mt-4 p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm text-indigo-900 font-medium">
+        Progres ujian Anda sebelumnya tersimpan. Klik <strong>Lanjutkan Ujian</strong> untuk meneruskan dari soal dan sisa waktu terakhir.
+      </div>
+
+      <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+        <li>Waktu pengerjaan ujian adalah <strong>60 menit</strong>, dengan <strong>minimal waktu pengerjaan 50 menit</strong> sebelum tombol selesai dapat digunakan (kecuali waktu habis).</li>
+        <li>Jika keluar/pindah tab, memperkecil/membagi layar (*split screen*), atau menekan pintasan terlarang, sistem akan memberikan <strong>peringatan berulang</strong> dan mencatatnya tanpa mengeluarkan Anda dari ujian.</li>
+        <li>Jika Anda keluar atau terputus di tengah ujian, jawaban dan sisa waktu akan tersimpan otomatis dan dapat dilanjutkan kembali.</li>
+        <li>Soal dan pilihan jawaban diacak otomatis untuk setiap sesi ujian baru.</li>
+      </ul>
+
+      <div id="instructionWarning" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-800 font-semibold"></div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
         <button
-          id="startExamBtn"
           type="button"
-          class="px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition"
+          id="startExamBtn"
+          class="flex-1 py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/25 transition"
         >
           Mulai Ujian
         </button>
@@ -290,161 +277,158 @@
     </div>
   </section>
 
-  <!-- ==================== HALAMAN 3: UJIAN ==================== -->
-  <section id="examView" class="hidden flex-1 flex-col">
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2.5">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span id="headerSubjectBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-brand-100 text-brand-800 truncate">
-              Mata Pelajaran
-            </span>
-            <span id="headerQuestionCounter" class="text-xs sm:text-sm font-semibold text-slate-500">
-              Soal 1/10
-            </span>
-          </div>
-          <h1 id="headerStudentName" class="mt-0.5 text-sm sm:text-lg font-extrabold text-slate-900 truncate">
-            UAS Kelas 4 SD
-          </h1>
+  <!-- ==================== 4. HALAMAN UJIAN ==================== -->
+  <section id="examView" class="hidden min-h-screen flex-col bg-slate-100">
+    <!-- Top Bar -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="headerSubjectBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-500/25 text-brand-100 border border-brand-400/30">
+            Mapel
+          </span>
+          <span id="headerQuestionCounter" class="text-xs sm:text-sm font-semibold text-slate-300">
+            Soal 1/1
+          </span>
         </div>
 
-        <div class="shrink-0 flex items-center gap-2 bg-slate-900 text-white px-3 sm:px-4 py-2 rounded-2xl shadow">
-          <span class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 hidden sm:inline">
-            Sisa Waktu
-          </span>
-          <span id="timerDisplay" class="font-mono text-base sm:text-xl font-extrabold tabular-nums text-emerald-400">
-            60:00
-          </span>
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="text-right hidden sm:block">
+            <div class="text-[11px] text-slate-400 leading-none">Peserta</div>
+            <div id="headerStudentName" class="text-xs font-bold text-white mt-0.5">-</div>
+          </div>
+
+          <div class="bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Sisa</span>
+            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-extrabold text-emerald-400">60:00</span>
+          </div>
         </div>
       </div>
     </header>
 
-    <div id="cheatWarningBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-bold shadow">
+    <!-- Banner Peringatan Berulang -->
+    <div id="cheatWarningBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-bold">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-        <span id="cheatWarningText">Peringatan: Terdeteksi aktivitas keluar/pindah layar!</span>
-        <button
-          id="dismissWarningBtn"
-          type="button"
-          class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-950/15 hover:bg-slate-950/25 text-xs font-extrabold"
-        >
+        <span id="cheatWarningText">Peringatan terdeteksi.</span>
+        <button type="button" id="dismissWarningBtn" class="px-2.5 py-1 rounded-lg bg-slate-950/10 hover:bg-slate-950/20 text-xs font-extrabold">
           Tutup
         </button>
       </div>
     </div>
 
-    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col justify-between gap-6">
-      <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-8 space-y-5">
-        <div id="readingPassageBox" class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 sm:p-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1.5">
-            Teks Bacaan / Konteks Soal
-          </div>
-          <p id="readingPassageText" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
+    <!-- Konten Soal -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <!-- Teks Bacaan / Konteks (Jika Ada) -->
+        <div id="readingPassageBox" class="mb-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-brand-700 mb-1">Bacaan / Konteks Soal</div>
+          <div id="readingPassageText"></div>
         </div>
 
-        <div>
-          <div id="questionNumberLabel" class="text-xs sm:text-sm font-bold text-brand-600 uppercase tracking-wide">
-            Pertanyaan No. 1
-          </div>
-          <h2 id="questionText" class="mt-1.5 text-base sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+        <!-- Pertanyaan -->
+        <div id="questionNumberLabel" class="text-xs font-bold uppercase tracking-wider text-brand-600">
+          Pertanyaan No. 1
         </div>
+        <h2 id="questionText" class="mt-1.5 text-base sm:text-lg font-bold text-slate-900 leading-snug">
+          Memuat pertanyaan...
+        </h2>
 
-        <div id="optionsContainer" class="space-y-3"></div>
-      </div>
+        <!-- Pilihan Jawaban -->
+        <div id="optionsContainer" class="mt-5 space-y-3"></div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <button
-          id="prevBtn"
-          type="button"
-          class="px-4 sm:px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none font-bold text-xs sm:text-sm text-slate-700 transition"
-        >
-          ← Sebelumnya
-        </button>
-
-        <div class="flex items-center gap-2.5">
+        <!-- Navigasi -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
           <button
-            id="nextBtn"
             type="button"
-            class="px-4 sm:px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow transition"
+            id="prevBtn"
+            class="px-4 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none font-bold text-xs sm:text-sm transition"
           >
-            Berikutnya →
+            &larr; Sebelumnya
           </button>
 
-          <button
-            id="finishBtn"
-            type="button"
-            disabled
-            class="px-5 sm:px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow transition"
-          >
-            Selesai Ujian (Min. 50m)
-          </button>
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              id="nextBtn"
+              class="px-5 sm:px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-sm transition"
+            >
+              Selanjutnya &rarr;
+            </button>
+            <button
+              type="button"
+              id="finishBtn"
+              class="hidden px-5 sm:px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm shadow-sm transition"
+            >
+              Selesai Ujian
+            </button>
+          </div>
         </div>
       </div>
     </main>
   </section>
 
-  <!-- ==================== HALAMAN 4: HASIL UJIAN ==================== -->
-  <section id="resultView" class="hidden flex-1 items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 text-center">
+  <!-- ==================== 5. HALAMAN HASIL UJIAN ==================== -->
+  <section id="resultView" class="hidden min-h-screen items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-slate-200 p-7 sm:p-9 text-center">
       <span id="resultBadge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">
         Ujian Selesai
       </span>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-3">Rekap Hasil Ujian</h2>
+      <p id="resultStudentLabel" class="text-sm text-slate-500 mt-1">Peserta</p>
 
-      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">Hasil & Nilai Ujian</h2>
-      <p id="resultStudentLabel" class="mt-1 text-sm text-slate-500"></p>
-
-      <div class="mt-6 rounded-3xl bg-gradient-to-br from-brand-50 to-indigo-50 border border-brand-100 p-6">
+      <div class="mt-6 bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Nilai Akhir</div>
-        <div id="finalScoreDisplay" class="mt-1 text-5xl sm:text-6xl font-black text-brand-700">0</div>
-        <div id="scoreBreakdownDisplay" class="mt-2 text-sm font-semibold text-slate-600">
+        <div id="finalScoreDisplay" class="text-5xl font-black text-brand-700 mt-1">0</div>
+        <div id="scoreBreakdownDisplay" class="text-xs sm:text-sm font-semibold text-slate-600 mt-2">
           Skor Benar: 0 dari 0 soal
         </div>
       </div>
 
-      <div class="mt-5 text-left rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm space-y-2">
+      <div class="mt-4 text-left bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
         <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Total Peringatan:</span>
+          <span class="text-slate-500">Jumlah Peringatan:</span>
           <span id="warningCountDisplay" class="font-bold text-slate-800">0x</span>
         </div>
         <div class="flex justify-between gap-2">
           <span class="text-slate-500">Status Kecurangan:</span>
-          <span id="cheatStatusDisplay" class="font-bold text-slate-800">Aman</span>
+          <span id="cheatStatusDisplay" class="font-bold text-emerald-700">Aman</span>
         </div>
         <div class="flex justify-between gap-2">
-          <span class="text-slate-500">Status Penyimpanan Sheet 2:</span>
-          <span id="syncStatusDisplay" class="font-semibold text-brand-700">Menyimpan...</span>
-        </div>
-        <div id="violationLogBox" class="hidden pt-2 border-t border-slate-200">
-          <div class="text-xs font-bold text-slate-600 mb-1">Riwayat Peringatan:</div>
-          <ul id="violationLogList" class="list-disc list-inside text-xs text-amber-800 space-y-0.5"></ul>
+          <span class="text-slate-500">Pengiriman ke Google Sheet:</span>
+          <span id="syncStatusDisplay" class="font-semibold text-slate-600">Menyiapkan...</span>
         </div>
       </div>
 
+      <div id="violationLogBox" class="hidden mt-4 text-left bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+        <div class="text-xs font-bold text-amber-900 mb-1">Catatan Peringatan:</div>
+        <ul id="violationLogList" class="text-xs text-amber-800 space-y-1 list-disc pl-4"></ul>
+      </div>
+
       <button
-        id="backToLoginBtn"
         type="button"
-        class="mt-7 w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition"
+        id="backToLoginBtn"
+        class="mt-6 w-full py-3.5 px-6 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition"
       >
         Kembali ke Halaman Login
       </button>
     </div>
   </section>
 
-  <!-- Modal Peringatan Berulang (Tidak Mengeluarkan Peserta) -->
-  <div id="cheatModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-400 p-6 text-center">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-700 font-black text-xl flex items-center justify-center">
+  <!-- ==================== MODAL PERINGATAN ==================== -->
+  <div id="cheatModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto font-black text-xl">
         !
       </div>
-      <h3 id="cheatModalTitle" class="mt-3 text-lg font-extrabold text-slate-900">Peringatan Kecurangan</h3>
-      <p id="cheatModalDesc" class="mt-2 text-sm text-slate-600 leading-relaxed">
-        Terdeteksi aktivitas keluar/pindah tab. Ujian Anda tidak dikeluarkan, namun pelanggaran ini dicatat.
+      <h3 id="cheatModalTitle" class="text-lg font-extrabold text-slate-900 mt-3">Peringatan Sistem Ujian</h3>
+      <p id="cheatModalDesc" class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+        Aktivitas terdeteksi.
       </p>
       <button
-        id="closeCheatModalBtn"
         type="button"
-        class="mt-5 w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm transition"
+        id="closeCheatModalBtn"
+        class="mt-5 w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition"
       >
-        Lanjutkan Mengerjakan Ujian
+        Saya Mengerti &amp; Lanjutkan Ujian
       </button>
     </div>
   </div>
@@ -840,7 +824,9 @@
 
     function getActiveQuestions() {
       const activeMap = normalizeSubjectsStrict(state.activeSubjects);
-      return WORD_QUESTION_BANK.filter((q) => Boolean(activeMap[q.subject]));
+      const enabledList = SUBJECT_LIST.filter((s) => activeMap[s] === true);
+      if (enabledList.length === 0) return [];
+      return WORD_QUESTION_BANK.filter((q) => enabledList.includes(q.subject));
     }
 
     function buildProgressSnapshot() {
@@ -886,7 +872,7 @@
       } catch (_) {}
 
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=getProgress&username=${encodeURIComponent(username)}`, {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getProgress&username=${encodeURIComponent(username)}&t=${Date.now()}`, {
           method: 'GET',
           cache: 'no-store'
         });
@@ -904,7 +890,7 @@
 
     function updateInstructionSummary() {
       const activeMap = normalizeSubjectsStrict(state.activeSubjects);
-      const enabledNames = SUBJECT_LIST.filter((s) => Boolean(activeMap[s]));
+      const enabledNames = SUBJECT_LIST.filter((s) => activeMap[s] === true);
       activeSubjectsText.textContent = enabledNames.length > 0 ? enabledNames.join(', ') : 'Tidak ada mapel aktif';
 
       if (state.savedResumeData && Array.isArray(state.savedResumeData.questions) && state.savedResumeData.questions.length > 0) {
@@ -927,7 +913,10 @@
 
     async function fetchRemoteConfig() {
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=getConfig`, { method: 'GET', cache: 'no-store' });
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getConfig&t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
         const data = await res.json();
         if (data && data.success && data.subjects) {
           state.activeSubjects = normalizeSubjectsStrict(data.subjects);
@@ -947,7 +936,7 @@
       loginBtn.innerHTML = '<span>Memeriksa akun ke Google Sheet...</span>';
 
       try {
-        const endpoint = `${APPS_SCRIPT_URL}?action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
+        const endpoint = `${APPS_SCRIPT_URL}?action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}&t=${Date.now()}`;
         const response = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
 
         if (!response.ok) {
@@ -977,7 +966,7 @@
         loginError.classList.remove('hidden');
       } finally {
         loginBtn.disabled = false;
-        loginBtn.innerHTML = '<span>Login</span><span>→</span>';
+        loginBtn.innerHTML = '<span>Login</span><span>&rarr;</span>';
       }
     });
 
@@ -999,7 +988,7 @@
           Array.isArray(rawResume.questions) &&
           rawResume.questions.length > 0 &&
           isSameSubjectConfig(rawResume.activeSubjects, activeMap) &&
-          rawResume.questions.every((q) => Boolean(activeMap[q.subject]));
+          rawResume.questions.every((q) => activeMap[q.subject] === true);
 
         if (resumeMatchesActiveSubjects) {
           state.savedResumeData = rawResume;
@@ -1019,7 +1008,7 @@
       subjectToggleGrid.innerHTML = '';
       const activeMap = normalizeSubjectsStrict(state.activeSubjects);
       SUBJECT_LIST.forEach((subj) => {
-        const isChecked = Boolean(activeMap[subj]);
+        const isChecked = activeMap[subj] === true;
         const card = document.createElement('label');
         card.className = `flex items-center justify-between gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
           isChecked ? 'bg-brand-50/70 border-brand-300' : 'bg-slate-50 border-slate-200'
@@ -1070,7 +1059,10 @@
       if (state.username !== 'GURU') return;
       let rows = [];
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=getTracking`, { method: 'GET', cache: 'no-store' });
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getTracking&t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
         const data = await res.json();
         if (data && data.success && Array.isArray(data.tracking)) {
           rows = data.tracking;
@@ -1176,10 +1168,10 @@
         Array.isArray(resume.questions) &&
         resume.questions.length > 0 &&
         isSameSubjectConfig(resume.activeSubjects, activeMap) &&
-        resume.questions.every((q) => Boolean(activeMap[q.subject]));
+        resume.questions.every((q) => activeMap[q.subject] === true);
 
       if (resumeValid) {
-        state.questions = resume.questions;
+        state.questions = resume.questions.filter((q) => activeMap[q.subject] === true);
         state.currentIndex = Math.min(Math.max(0, Number(resume.currentIndex || 0)), state.questions.length - 1);
         state.answers = Object.assign({}, resume.answers || {});
         state.remainingSeconds = Number(resume.remainingSeconds ?? EXAM_DURATION_SECONDS);
