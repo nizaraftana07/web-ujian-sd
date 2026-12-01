@@ -67,7 +67,7 @@
         </div>
 
         <div class="mt-8 pt-4 border-t border-white/15 text-xs text-indigo-100 flex flex-wrap items-center justify-between gap-2">
-          <span>Terhubung ke Apps Script & Sheet</span>
+          <span>Login Langsung dari Google Sheet</span>
           <span class="font-mono bg-black/20 px-2.5 py-1 rounded-lg">1TOWxeg...EiOgk</span>
         </div>
       </div>
@@ -90,7 +90,7 @@
               id="usernameInput"
               type="text"
               autocomplete="username"
-              placeholder="Contoh: GURU atau WAAFIAH"
+              placeholder="Masukkan Username dari Sheet 1"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-sm sm:text-base uppercase"
               required
             />
@@ -113,7 +113,7 @@
               id="passwordInput"
               type="password"
               autocomplete="current-password"
-              placeholder="Contoh: 12345 atau C432"
+              placeholder="Masukkan Kode dari Sheet 1"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-sm sm:text-base uppercase"
               required
             />
@@ -464,43 +464,6 @@
       'PJOK'
     ];
 
-    const SHEET1_ACCOUNTS_RAW = [
-      [1, 'GURU', 'GURU', '12345'],
-      [2, 'WAAFIAH', 'WAAFIAH', 'C432'],
-      [3, 'UKA AINUN AL SYAKIRAH', 'UKA', 'C431'],
-      [4, 'SYIFAH NUR NATASYA PUTRI', 'SYIFAH NUR', 'C430'],
-      [5, 'SHYAKILAH PUTRI WILONA', 'SHYAKILAH', 'C429'],
-      [6, 'SHALSABILA NATASHA PUTRI', 'SHALSABILA', 'C428'],
-      [7, 'SATRIA RAMADHAN', 'SATRIA', 'C427'],
-      [8, 'SALWA NABILA', 'SALWA', 'C426'],
-      [9, 'SALMAH SALEHA', 'SALMAH', 'C425'],
-      [10, 'RISKA AMELIA FEBRIYANI', 'RISKA', 'C424'],
-      [11, 'REGINA PUTRI HARYANTO', 'REGINA', 'C423'],
-      [12, 'REEHAM OKTAVIA SAEPUDIN', 'REEHAM', 'C422'],
-      [13, 'RATIH MAHARDITA', 'RATIH', 'C421'],
-      [14, 'RASYA MUHAMMAD ATHAYA', 'RASYA', 'C420'],
-      [15, 'RANISAH', 'RANISAH', 'C419'],
-      [16, 'RAHMA ALYA NADHIFA', 'ALYA', 'C418'],
-      [17, 'NAILA NAZWA KASANA PUTRI', 'NAILA', 'C417'],
-      [18, 'NABIHAN SABQI ALWAFA', 'NABIHAN', 'C416'],
-      [19, 'NABHAN SABQI ALHAQ', 'NABHAN', 'C415'],
-      [20, 'MUHAMMAD AL YUDHA', 'AL YUDHA', 'C414'],
-      [21, 'MUFIA CHINTYA BELLA', 'MUFIA', 'C413']
-    ];
-
-    const LOCAL_ACCOUNTS = SHEET1_ACCOUNTS_RAW.reduce((acc, row) => {
-      const namaLengkap = String(row[1] || '').trim();
-      const pesertaUjian = String(row[2] || '').trim().toUpperCase();
-      const kode = String(row[3] || '').trim().toUpperCase();
-      if (pesertaUjian && kode) {
-        acc[pesertaUjian] = {
-          password: kode,
-          namaSiswa: namaLengkap || pesertaUjian
-        };
-      }
-      return acc;
-    }, {});
-
     const WORD_QUESTION_BANK = [
       // --- IPAS ---
       {
@@ -698,6 +661,33 @@
       }
     ];
 
+    function normalizeSubjectsStrict(rawObj) {
+      const base = {
+        'IPAS': false,
+        'Matematika': false,
+        'Bahasa Sunda': false,
+        'Pendidikan Pancasila': false,
+        'PJOK': false
+      };
+      if (!rawObj || typeof rawObj !== 'object') return base;
+      Object.keys(rawObj).forEach((key) => {
+        const matched = SUBJECT_LIST.find(
+          (s) => s.toLowerCase() === String(key || '').trim().toLowerCase()
+        );
+        if (matched) {
+          const val = rawObj[key];
+          base[matched] = val === true || String(val).trim().toUpperCase() === 'TRUE' || val === 1;
+        }
+      });
+      return base;
+    }
+
+    function isSameSubjectConfig(mapA, mapB) {
+      const a = normalizeSubjectsStrict(mapA);
+      const b = normalizeSubjectsStrict(mapB);
+      return SUBJECT_LIST.every((subj) => Boolean(a[subj]) === Boolean(b[subj]));
+    }
+
     function loadSavedSubjectsLocal() {
       const defaults = {
         'IPAS': true,
@@ -709,7 +699,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_SUBJECTS_KEY);
         if (!raw) return defaults;
-        return Object.assign({}, defaults, JSON.parse(raw));
+        return normalizeSubjectsStrict(Object.assign({}, defaults, JSON.parse(raw)));
       } catch (_) {
         return defaults;
       }
@@ -717,7 +707,7 @@
 
     function saveSubjectsLocal(subjMap) {
       try {
-        localStorage.setItem(STORAGE_SUBJECTS_KEY, JSON.stringify(subjMap));
+        localStorage.setItem(STORAGE_SUBJECTS_KEY, JSON.stringify(normalizeSubjectsStrict(subjMap)));
       } catch (_) {}
     }
 
@@ -849,14 +839,15 @@
     }
 
     function getActiveQuestions() {
-      return WORD_QUESTION_BANK.filter((q) => Boolean(state.activeSubjects[q.subject]));
+      const activeMap = normalizeSubjectsStrict(state.activeSubjects);
+      return WORD_QUESTION_BANK.filter((q) => Boolean(activeMap[q.subject]));
     }
 
     function buildProgressSnapshot() {
       return {
         username: state.username,
         studentName: state.studentName,
-        activeSubjects: Object.assign({}, state.activeSubjects),
+        activeSubjects: normalizeSubjectsStrict(state.activeSubjects),
         questions: state.questions,
         currentIndex: state.currentIndex,
         answers: Object.assign({}, state.answers),
@@ -912,7 +903,8 @@
     }
 
     function updateInstructionSummary() {
-      const enabledNames = SUBJECT_LIST.filter((s) => Boolean(state.activeSubjects[s]));
+      const activeMap = normalizeSubjectsStrict(state.activeSubjects);
+      const enabledNames = SUBJECT_LIST.filter((s) => Boolean(activeMap[s]));
       activeSubjectsText.textContent = enabledNames.length > 0 ? enabledNames.join(', ') : 'Tidak ada mapel aktif';
 
       if (state.savedResumeData && Array.isArray(state.savedResumeData.questions) && state.savedResumeData.questions.length > 0) {
@@ -938,7 +930,7 @@
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getConfig`, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
         if (data && data.success && data.subjects) {
-          state.activeSubjects = Object.assign({}, state.activeSubjects, data.subjects);
+          state.activeSubjects = normalizeSubjectsStrict(data.subjects);
           saveSubjectsLocal(state.activeSubjects);
         }
       } catch (_) {}
@@ -952,47 +944,37 @@
       const password = passwordInput.value.trim().toUpperCase();
 
       loginBtn.disabled = true;
-      loginBtn.innerHTML = '<span>Memeriksa akun...</span>';
+      loginBtn.innerHTML = '<span>Memeriksa akun ke Google Sheet...</span>';
 
       try {
         const endpoint = `${APPS_SCRIPT_URL}?action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
         const response = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
         const result = await response.json();
 
         if (result && result.success) {
-          state.username = result.username || username;
-          state.studentName = result.namaSiswa || username;
-          state.isAdmin = Boolean(result.isAdmin || state.username === 'GURU');
+          const resolvedUsername = String(result.username || username).trim().toUpperCase();
+          state.username = resolvedUsername;
+          state.studentName = String(result.namaSiswa || resolvedUsername).trim();
+          state.isAdmin = resolvedUsername === 'GURU';
+
           if (result.subjects) {
-            state.activeSubjects = Object.assign({}, state.activeSubjects, result.subjects);
+            state.activeSubjects = normalizeSubjectsStrict(result.subjects);
             saveSubjectsLocal(state.activeSubjects);
           }
-          await onLoginSuccess();
-          return;
-        }
 
-        const localAcc = LOCAL_ACCOUNTS[username];
-        if (localAcc && localAcc.password === password) {
-          state.username = username;
-          state.studentName = localAcc.namaSiswa;
-          state.isAdmin = username === 'GURU';
-          await fetchRemoteConfig();
           await onLoginSuccess();
         } else {
-          loginError.textContent = (result && result.message) || 'Username atau Password tidak ditemukan pada Sheet 1.';
+          loginError.textContent = (result && result.message) || 'Username atau Password tidak cocok dengan data Sheet 1.';
           loginError.classList.remove('hidden');
         }
       } catch (_) {
-        const localAcc = LOCAL_ACCOUNTS[username];
-        if (localAcc && localAcc.password === password) {
-          state.username = username;
-          state.studentName = localAcc.namaSiswa;
-          state.isAdmin = username === 'GURU';
-          await onLoginSuccess();
-        } else {
-          loginError.textContent = 'Username atau Password tidak cocok dengan data Sheet 1.';
-          loginError.classList.remove('hidden');
-        }
+        loginError.textContent = 'Gagal terhubung ke server Google Sheet. Pastikan Web App Apps Script sudah di-deploy dengan akses Siapa saja (Anyone).';
+        loginError.classList.remove('hidden');
       } finally {
         loginBtn.disabled = false;
         loginBtn.innerHTML = '<span>Login</span><span>→</span>';
@@ -1000,14 +982,32 @@
     });
 
     async function onLoginSuccess() {
-      if (state.isAdmin) {
+      if (state.isAdmin && state.username === 'GURU') {
+        await fetchRemoteConfig();
         renderSubjectToggles();
         showView('admin');
         loadLiveTracking();
         clearInterval(state.trackingPollInterval);
         state.trackingPollInterval = setInterval(loadLiveTracking, 8000);
       } else {
-        state.savedResumeData = await fetchStudentResumeProgress(state.username);
+        state.isAdmin = false;
+        await fetchRemoteConfig();
+        const activeMap = normalizeSubjectsStrict(state.activeSubjects);
+        const rawResume = await fetchStudentResumeProgress(state.username);
+        const resumeMatchesActiveSubjects =
+          rawResume &&
+          Array.isArray(rawResume.questions) &&
+          rawResume.questions.length > 0 &&
+          isSameSubjectConfig(rawResume.activeSubjects, activeMap) &&
+          rawResume.questions.every((q) => Boolean(activeMap[q.subject]));
+
+        if (resumeMatchesActiveSubjects) {
+          state.savedResumeData = rawResume;
+        } else {
+          clearProgressSnapshot(state.username);
+          state.savedResumeData = null;
+        }
+
         welcomeStudentTitle.textContent = `Selamat Datang, ${state.studentName}`;
         updateInstructionSummary();
         instructionWarning.classList.add('hidden');
@@ -1017,8 +1017,9 @@
 
     function renderSubjectToggles() {
       subjectToggleGrid.innerHTML = '';
+      const activeMap = normalizeSubjectsStrict(state.activeSubjects);
       SUBJECT_LIST.forEach((subj) => {
-        const isChecked = Boolean(state.activeSubjects[subj]);
+        const isChecked = Boolean(activeMap[subj]);
         const card = document.createElement('label');
         card.className = `flex items-center justify-between gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
           isChecked ? 'bg-brand-50/70 border-brand-300' : 'bg-slate-50 border-slate-200'
@@ -1032,13 +1033,22 @@
     }
 
     saveSubjectsBtn.addEventListener('click', async () => {
-      const updated = {};
+      if (state.username !== 'GURU') return;
+      const selectedMap = {
+        'IPAS': false,
+        'Matematika': false,
+        'Bahasa Sunda': false,
+        'Pendidikan Pancasila': false,
+        'PJOK': false
+      };
       subjectToggleGrid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-        updated[cb.dataset.subj] = cb.checked;
+        selectedMap[cb.dataset.subj] = Boolean(cb.checked);
       });
-      state.activeSubjects = Object.assign({}, state.activeSubjects, updated);
+
+      state.activeSubjects = selectedMap;
       saveSubjectsLocal(state.activeSubjects);
-      adminSaveStatus.textContent = 'Menyimpan...';
+      renderSubjectToggles();
+      adminSaveStatus.textContent = 'Menyimpan ke Google Sheet...';
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -1052,11 +1062,12 @@
         });
         adminSaveStatus.textContent = 'Pengaturan mata pelajaran tersimpan!';
       } catch (_) {
-        adminSaveStatus.textContent = 'Tersimpan secara lokal';
+        adminSaveStatus.textContent = 'Gagal menyimpan ke server';
       }
     });
 
     async function loadLiveTracking() {
+      if (state.username !== 'GURU') return;
       let rows = [];
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getTracking`, { method: 'GET', cache: 'no-store' });
@@ -1119,6 +1130,9 @@
       clearInterval(state.timerInterval);
       clearInterval(state.heartbeatInterval);
       state.examActive = false;
+      state.isAdmin = false;
+      state.username = '';
+      state.studentName = '';
       loginForm.reset();
       showView('login');
     }
@@ -1152,9 +1166,19 @@
       }).catch(() => {});
     }
 
-    startExamBtn.addEventListener('click', () => {
+    startExamBtn.addEventListener('click', async () => {
+      await fetchRemoteConfig();
+      const activeMap = normalizeSubjectsStrict(state.activeSubjects);
+
       const resume = state.savedResumeData;
-      if (resume && Array.isArray(resume.questions) && resume.questions.length > 0) {
+      const resumeValid =
+        resume &&
+        Array.isArray(resume.questions) &&
+        resume.questions.length > 0 &&
+        isSameSubjectConfig(resume.activeSubjects, activeMap) &&
+        resume.questions.every((q) => Boolean(activeMap[q.subject]));
+
+      if (resumeValid) {
         state.questions = resume.questions;
         state.currentIndex = Math.min(Math.max(0, Number(resume.currentIndex || 0)), state.questions.length - 1);
         state.answers = Object.assign({}, resume.answers || {});
@@ -1164,6 +1188,7 @@
         state.violationCount = Number(resume.violationCount || 0);
         state.violationLogs = Array.isArray(resume.violationLogs) ? [...resume.violationLogs] : [];
       } else {
+        clearProgressSnapshot(state.username);
         const activePool = getActiveQuestions();
         if (activePool.length === 0) {
           instructionWarning.textContent = 'Belum ada mata pelajaran yang diaktifkan oleh Guru.';
