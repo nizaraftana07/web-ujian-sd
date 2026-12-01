@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UAS Kelas 4 SD — Ujian Online & Dashboard Guru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== HALAMAN 1: LOGIN ==================== -->
+  <section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-6 bg-gradient-to-br from-brand-700 via-brand-600 to-indigo-800 text-white p-7 sm:p-10 flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase">
+            UAS Kelas 4 SD • Terpadu
+          </span>
+          <h1 class="mt-4 text-2xl sm:text-3xl font-extrabold leading-tight">
+            Portal Ujian Akhir Semester Online & Panel Guru
+          </h1>
+          <p class="mt-3 text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Mencakup soal beserta teks bacaan dari dokumen untuk mata pelajaran
+            <strong>IPAS</strong>, <strong>Matematika</strong>, <strong>Bahasa Sunda</strong>,
+            <strong>Pendidikan Pancasila</strong>, dan <strong>PJOK</strong>.
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+              <div class="font-bold">Durasi & Minimal Selesai</div>
+              <div class="text-indigo-100 mt-0.5">60 Menit • Min. 50 Menit</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
+              <div class="font-bold">Monitoring & Mapel</div>
+              <div class="text-indigo-100 mt-0.5">Live Tracking & Atur Mapel</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-white/15 text-xs text-indigo-100 flex flex-wrap items-center justify-between gap-2">
+          <span>Terhubung ke Apps Script & Sheet</span>
+          <span class="font-mono bg-black/20 px-2.5 py-1 rounded-lg">1TOWxeg...EiOgk</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+        <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 font-extrabold flex items-center justify-center text-sm border border-brand-100">
+          4 SD
+        </div>
+        <h2 class="mt-4 text-2xl font-bold text-slate-900">Masuk ke Sistem Ujian</h2>
+        <p class="mt-1 text-sm text-slate-500">
+          Gunakan <span class="font-semibold text-slate-700">Peserta Ujian</span> sebagai Username dan <span class="font-semibold text-slate-700">Kode</span> sebagai Password sesuai Sheet 1.
+        </p>
+
+        <form id="loginForm" class="mt-6 space-y-4">
+          <div>
+            <label for="usernameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Username (Peserta Ujian)
+            </label>
+            <input
+              id="usernameInput"
+              type="text"
+              autocomplete="username"
+              placeholder="Contoh: GURU atau WAAFIAH"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-sm sm:text-base uppercase"
+              required
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="passwordInput" class="block text-sm font-semibold text-slate-700">
+                Password / Kode
+              </label>
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="text-xs font-semibold text-brand-600 hover:text-brand-800"
+              >
+                Tampilkan
+              </button>
+            </div>
+            <input
+              id="passwordInput"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Contoh: 12345 atau C432"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition text-sm sm:text-base uppercase"
+              required
+            />
+          </div>
+
+          <div id="loginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-medium"></div>
+
+          <button
+            id="loginBtn"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2"
+          >
+            <span>Login</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN ADMIN / GURU ==================== -->
+  <section id="adminView" class="hidden flex-1 flex-col">
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+            Panel Admin / Guru
+          </span>
+          <h1 class="mt-1 text-base sm:text-xl font-extrabold text-slate-900">
+            Pengaturan Mata Pelajaran & Live Tracking Ujian
+          </h1>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button
+            id="refreshTrackingBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs sm:text-sm transition"
+          >
+            Refresh Data
+          </button>
+          <button
+            id="adminLogoutBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition"
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <!-- Pengaturan Mata Pelajaran Aktif / Tidak Aktif -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Status Mata Pelajaran Ujian</h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Centang / aktifkan mata pelajaran yang ingin diujikan kepada peserta.
+            </p>
+          </div>
+          <span id="adminSaveStatus" class="text-xs font-bold text-emerald-700"></span>
+        </div>
+
+        <div id="subjectToggleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+        <div class="mt-4 flex justify-end">
+          <button
+            id="saveSubjectsBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow transition"
+          >
+            Simpan Pengaturan Mapel
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Tracking Peserta Ujian -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Live Tracking Peserta Ujian</h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Memantau peserta yang sudah masuk, sisa waktu, jumlah peringatan/status kecurangan, serta skor dan hasil ujian.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Otomatis diperbarui tiap 8 detik</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th class="py-3 px-3 font-bold">Nama Siswa</th>
+                <th class="py-3 px-3 font-bold">Status Ujian</th>
+                <th class="py-3 px-3 font-bold">Sisa Waktu</th>
+                <th class="py-3 px-3 font-bold">Peringatan</th>
+                <th class="py-3 px-3 font-bold">Status Kecurangan</th>
+                <th class="py-3 px-3 font-bold">Skor Benar</th>
+                <th class="py-3 px-3 font-bold">Nilai Akhir</th>
+                <th class="py-3 px-3 font-bold">Update</th>
+              </tr>
+            </thead>
+            <tbody id="trackingTableBody" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="8" class="py-6 text-center text-slate-400">Belum ada data peserta ujian.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== HALAMAN 2: PETUNJUK UJIAN ==================== -->
+  <section id="instructionView" class="hidden flex-1 items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-3xl bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-9">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
+            Petunjuk Pelaksanaan
+          </span>
+          <h2 id="welcomeStudentTitle" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Selamat Datang, Peserta
+          </h2>
+        </div>
+        <div class="text-right text-xs sm:text-sm text-slate-500">
+          <div>Durasi: <strong class="text-slate-800">60 Menit (Min. 50 Menit)</strong></div>
+          <div>Jumlah Soal Aktif: <strong id="totalQuestionsInfo" class="text-slate-800">0 Soal</strong></div>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-3.5 text-sm sm:text-base text-slate-700">
+        <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+          <span class="font-bold text-brand-700">1.</span>
+          <div>
+            <p>Mata pelajaran yang aktif saat ini: <strong id="activeSubjectsText" class="text-brand-700">-</strong>.</p>
+          </div>
+        </div>
+        <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+          <span class="font-bold text-brand-700">2.</span>
+          <p>Soal tampil <strong>satu soal per halaman</strong> secara acak per peserta. Gunakan tombol <strong>Sebelumnya</strong> dan <strong>Berikutnya</strong> untuk berpindah soal.</p>
+        </div>
+        <div class="flex gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
+          <span class="font-bold">3.</span>
+          <p><strong>Minimal Pengerjaan 50 Menit:</strong> Ujian baru bisa diselesaikan setelah waktu berjalan minimal <strong>50 menit</strong> (atau ketika waktu 60 menit habis). Sebelum 50 menit, tombol selesai terkunci.</p>
+        </div>
+        <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+          <span class="font-bold text-brand-700">4.</span>
+          <p><strong>Peringatan Kecurangan:</strong> Jika keluar/pindah tab, <em>minimize</em>, atau membelah layar, sistem akan menampilkan <strong>peringatan terus-menerus tanpa mengeluarkan Anda</strong>. Seluruh peringatan, skor, dan hasil ujian akan dicatat dan dapat dilihat.</p>
+        </div>
+      </div>
+
+      <div id="instructionWarning" class="hidden mt-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 text-sm font-semibold"></div>
+
+      <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          id="logoutBtn"
+          type="button"
+          class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-sm transition"
+        >
+          Keluar / Ganti Akun
+        </button>
+        <button
+          id="startExamBtn"
+          type="button"
+          class="px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition"
+        >
+          Mulai Ujian
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 3: UJIAN ==================== -->
+  <section id="examView" class="hidden flex-1 flex-col">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="headerSubjectBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold bg-brand-100 text-brand-800 truncate">
+              Mata Pelajaran
+            </span>
+            <span id="headerQuestionCounter" class="text-xs sm:text-sm font-semibold text-slate-500">
+              Soal 1/10
+            </span>
+          </div>
+          <h1 id="headerStudentName" class="mt-0.5 text-sm sm:text-lg font-extrabold text-slate-900 truncate">
+            UAS Kelas 4 SD
+          </h1>
+        </div>
+
+        <div class="shrink-0 flex items-center gap-2 bg-slate-900 text-white px-3 sm:px-4 py-2 rounded-2xl shadow">
+          <span class="text-[11px] sm:text-xs uppercase tracking-wider text-slate-300 hidden sm:inline">
+            Sisa Waktu
+          </span>
+          <span id="timerDisplay" class="font-mono text-base sm:text-xl font-extrabold tabular-nums text-emerald-400">
+            60:00
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner Peringatan Berulang (Tidak Mengeluarkan Peserta) -->
+    <div id="cheatWarningBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-bold shadow">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+        <span id="cheatWarningText">Peringatan: Terdeteksi aktivitas keluar/pindah layar!</span>
+        <button
+          id="dismissWarningBtn"
+          type="button"
+          class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-950/15 hover:bg-slate-950/25 text-xs font-extrabold"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col justify-between gap-6">
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-8 space-y-5">
+        <div id="readingPassageBox" class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 sm:p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-700 mb-1.5">
+            Teks Bacaan / Konteks Soal
+          </div>
+          <p id="readingPassageText" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <div>
+          <div id="questionNumberLabel" class="text-xs sm:text-sm font-bold text-brand-600 uppercase tracking-wide">
+            Pertanyaan No. 1
+          </div>
+          <h2 id="questionText" class="mt-1.5 text-base sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+        </div>
+
+        <div id="optionsContainer" class="space-y-3"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button
+          id="prevBtn"
+          type="button"
+          class="px-4 sm:px-6 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none font-bold text-xs sm:text-sm text-slate-700 transition"
+        >
+          ← Sebelumnya
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="nextBtn"
+            type="button"
+            class="px-4 sm:px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow transition"
+          >
+            Berikutnya →
+          </button>
+
+          <button
+            id="finishBtn"
+            type="button"
+            disabled
+            class="px-5 sm:px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow transition"
+          >
+            Selesai Ujian (Min. 50m)
+          </button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== HALAMAN 4: HASIL UJIAN ==================== -->
+  <section id="resultView" class="hidden flex-1 items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 text-center">
+      <span id="resultBadge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+        Ujian Selesai
+      </span>
+
+      <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">Hasil & Nilai Ujian</h2>
+      <p id="resultStudentLabel" class="mt-1 text-sm text-slate-500"></p>
+
+      <div class="mt-6 rounded-3xl bg-gradient-to-br from-brand-50 to-indigo-50 border border-brand-100 p-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Nilai Akhir</div>
+        <div id="finalScoreDisplay" class="mt-1 text-5xl sm:text-6xl font-black text-brand-700">0</div>
+        <div id="scoreBreakdownDisplay" class="mt-2 text-sm font-semibold text-slate-600">
+          Skor Benar: 0 dari 0 soal
+        </div>
+      </div>
+
+      <div class="mt-5 text-left rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm space-y-2">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Total Peringatan:</span>
+          <span id="warningCountDisplay" class="font-bold text-slate-800">0x</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Status Kecurangan:</span>
+          <span id="cheatStatusDisplay" class="font-bold text-slate-800">Aman</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Status Penyimpanan Sheet 2:</span>
+          <span id="syncStatusDisplay" class="font-semibold text-brand-700">Menyimpan...</span>
+        </div>
+        <div id="violationLogBox" class="hidden pt-2 border-t border-slate-200">
+          <div class="text-xs font-bold text-slate-600 mb-1">Riwayat Peringatan:</div>
+          <ul id="violationLogList" class="list-disc list-inside text-xs text-amber-800 space-y-0.5"></ul>
+        </div>
+      </div>
+
+      <button
+        id="backToLoginBtn"
+        type="button"
+        class="mt-7 w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition"
+      >
+        Kembali ke Halaman Login
+      </button>
+    </div>
+  </section>
+
+  <!-- Modal Peringatan Berulang (Tidak Mengeluarkan Peserta) -->
+  <div id="cheatModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-400 p-6 text-center">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-700 font-black text-xl flex items-center justify-center">
+        !
+      </div>
+      <h3 id="cheatModalTitle" class="mt-3 text-lg font-extrabold text-slate-900">Peringatan Kecurangan</h3>
+      <p id="cheatModalDesc" class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Terdeteksi aktivitas keluar/pindah tab. Ujian Anda tidak dikeluarkan, namun pelanggaran ini dicatat.
+      </p>
+      <button
+        id="closeCheatModalBtn"
+        type="button"
+        class="mt-5 w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm transition"
+      >
+        Lanjutkan Mengerjakan Ujian
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwj8RbZFmHI466HhDlpDWf2zW0-rCLAdoRk1Hp-UbGt156UKS_QThIDaKew5dHRtCSl/exec';
+    const EXAM_DURATION_SECONDS = 60 * 60; // Total 60 menit
+    const MIN_COMPLETION_SECONDS = 50 * 60; // Minimal pengerjaan 50 menit (3000 detik)
+
+    const SUBJECT_LIST = [
+      'IPAS',
+      'Matematika',
+      'Bahasa Sunda',
+      'Pendidikan Pancasila',
+      'PJOK'
+    ];
+
+    const SHEET1_ACCOUNTS_RAW = [
+      [1, 'GURU', 'GURU', '12345'],
+      [2, 'WAAFIAH', 'WAAFIAH', 'C432'],
+      [3, 'UKA AINUN AL SYAKIRAH', 'UKA', 'C431'],
+      [4, 'SYIFAH NUR NATASYA PUTRI', 'SYIFAH NUR', 'C430'],
+      [5, 'SHYAKILAH PUTRI WILONA', 'SHYAKILAH', 'C429'],
+      [6, 'SHALSABILA NATASHA PUTRI', 'SHALSABILA', 'C428'],
+      [7, 'SATRIA RAMADHAN', 'SATRIA', 'C427'],
+      [8, 'SALWA NABILA', 'SALWA', 'C426'],
+      [9, 'SALMAH SALEHA', 'SALMAH', 'C425'],
+      [10, 'RISKA AMELIA FEBRIYANI', 'RISKA', 'C424'],
+      [11, 'REGINA PUTRI HARYANTO', 'REGINA', 'C423'],
+      [12, 'REEHAM OKTAVIA SAEPUDIN', 'REEHAM', 'C422'],
+      [13, 'RATIH MAHARDITA', 'RATIH', 'C421'],
+      [14, 'RASYA MUHAMMAD ATHAYA', 'RASYA', 'C420'],
+      [15, 'RANISAH', 'RANISAH', 'C419'],
+      [16, 'RAHMA ALYA NADHIFA', 'ALYA', 'C418'],
+      [17, 'NAILA NAZWA KASANA PUTRI', 'NAILA', 'C417'],
+      [18, 'NABIHAN SABQI ALWAFA', 'NABIHAN', 'C416'],
+      [19, 'NABHAN SABQI ALHAQ', 'NABHAN', 'C415'],
+      [20, 'MUHAMMAD AL YUDHA', 'AL YUDHA', 'C414'],
+      [21, 'MUFIA CHINTYA BELLA', 'MUFIA', 'C413']
+    ];
+
+    const LOCAL_ACCOUNTS = SHEET1_ACCOUNTS_RAW.reduce((acc, row) => {
+      const namaLengkap = String(row[1] || '').trim();
+      const pesertaUjian = String(row[2] || '').trim().toUpperCase();
+      const kode = String(row[3] || '').trim().toUpperCase();
+      if (pesertaUjian && kode) {
+        acc[pesertaUjian] = {
+          password: kode,
+          namaSiswa: namaLengkap || pesertaUjian
+        };
+      }
+      return acc;
+    }, {});
+
+    // =========================================================================
+    // BANK SOAL DARI DOKUMEN LAMPIRAN (IPAS, MATEMATIKA, B. SUNDA, PANCASILA, PJOK)
+    // =========================================================================
+    const WORD_QUESTION_BANK = [
+      // --- IPAS (Sumber: SOALIPAS.docx) ---
+      {
+        id: 'IPAS-1',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Pernyataan di bawah ini yang tepat tentang akar adalah ....',
+        options: [
+          'akar berfungsi mengedarkan hasil fotosintesis dari daun ke seluruh tubuh tumbuhan',
+          'akar berguna untuk menyerap air dan garam mineral dari dalam tanah ke seluruh tubuh tumbuhan',
+          'akar berguna menyerap karbondioksida',
+          'akar berguna mengedarkan air dan garam mineral dari akar ke daun'
+        ],
+        answer: 'akar berguna untuk menyerap air dan garam mineral dari dalam tanah ke seluruh tubuh tumbuhan'
+      },
+      {
+        id: 'IPAS-2',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Kambium yang terdapat pada tumbuhan dikotil berperan dalam ....',
+        options: [
+          'mengedarkan hasil fotosintesis dari daun ke seluruh tubuh tumbuhan',
+          'tempat berlangsungnya fotosintesis',
+          'memperbesar batang',
+          'membantu proses fotosintesis'
+        ],
+        answer: 'memperbesar batang'
+      },
+      {
+        id: 'IPAS-3',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Bagian batang yang berfungsi untuk mengedarkan hasil fotosintesis dari daun ke seluruh tubuh tumbuhan adalah ....',
+        options: ['xylem', 'floem', 'epidermis', 'cambium'],
+        answer: 'floem'
+      },
+      {
+        id: 'IPAS-4',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Daun merupakan bagian tumbuhan yang pada umumnya berwarna hijau. Hal ini disebabkan karena pada daun tersebut mengandung ....',
+        options: ['enzim', 'asam benzoate', 'klorofil', 'asam amino'],
+        answer: 'klorofil'
+      },
+      {
+        id: 'IPAS-5',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Bunga biasanya memiliki warna yang mencolok sehingga akan menarik serangga dan kupu-kupu. Pernyataan yang tepat tentang proses penyerbukan adalah ....',
+        options: [
+          'penyerbukan merupakan proses jatuh dan menempelnya serbuk sari ke kepala putik',
+          'penyerbukan selalu membutuhkan perantara hewan khususnya serangga dan kupu-kupu',
+          'penyerbukan pada bunga dibantu oleh sinar matahari',
+          'proses penyerbukan melibatkan bunga-bunga yang sejenis atau tidak sejenis'
+        ],
+        answer: 'penyerbukan merupakan proses jatuh dan menempelnya serbuk sari ke kepala putik'
+      },
+      {
+        id: 'IPAS-6',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Contoh kelompok bunga yang pada satu tangkainya terdapat lebih dari satu bunga (bunga majemuk) adalah ....',
+        options: [
+          'bunga mawar, bunga tulip, bunga sepatu',
+          'bunga anggrek, bunga merak, bunga bougenville',
+          'bunga eidelweiss, bunga tulip, bunga mawar',
+          'bunga mawar, bunga tulip, bunga anggrek'
+        ],
+        answer: 'bunga anggrek, bunga merak, bunga bougenville'
+      },
+      {
+        id: 'IPAS-7',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Buah dapat berfungsi untuk menyimpan cadangan makanan. Hal ini tampak pada tanaman ....',
+        options: ['pepaya', 'singkong', 'tebu', 'kentang'],
+        answer: 'pepaya'
+      },
+      {
+        id: 'IPAS-8',
+        subject: 'IPAS',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
+        question: 'Air yang bisa disimpan di dalam gelas atau botol atau udara yang bisa memenuhi paru-paru manusia atau ruangan. Pernyataan yang benar berkaitan dengan hal tersebut adalah ....',
+        options: [
+          'materi memiliki massa',
+          'materi memiliki volume tertentu',
+          'materi bersifat sementara',
+          'materi berwujud suatu benda'
+        ],
+        answer: 'materi memiliki massa'
+      },
+
+      // --- MATEMATIKA (Sumber: SOA MATEMATIKA.docx) ---
+      {
+        id: 'MAT-1',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — Mengubah Desimal ke Pecahan Biasa',
+        question: '0,4 jika diubah ke pecahan biasa menjadi ....',
+        options: ['1/4', '2/5', '4/10', 'B dan C benar'],
+        answer: 'B dan C benar'
+      },
+      {
+        id: 'MAT-2',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — Mengubah Desimal ke Pecahan Biasa',
+        question: '0,25 jika diubah ke pecahan biasa paling sederhana menjadi ....',
+        options: ['1/4', '25/100', '2/5', '1/2'],
+        answer: '1/4'
+      },
+      {
+        id: 'MAT-3',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — Mengubah Pecahan Biasa ke Persen',
+        question: 'Pecahan 1/2 jika diubah ke persen menjadi ....',
+        options: ['25%', '50%', '20%', '100%'],
+        answer: '50%'
+      },
+      {
+        id: 'MAT-4',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — Mengubah Pecahan Biasa ke Persen',
+        question: 'Pecahan 3/4 jika diubah ke persen menjadi ....',
+        options: ['34%', '75%', '50%', '30%'],
+        answer: '75%'
+      },
+      {
+        id: 'MAT-5',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — Operasi Hitung Bilangan Bulat',
+        question: 'Hasil dari 2.345 + 1.278 adalah ....',
+        options: ['3.513', '3.623', '3.633', '4.623'],
+        answer: '3.623'
+      },
+      {
+        id: 'MAT-6',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — KPK dan FPB',
+        question: 'KPK dari 6 dan 8 adalah ....',
+        options: ['12', '18', '24', '48'],
+        answer: '24'
+      },
+      {
+        id: 'MAT-7',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — KPK dan FPB',
+        question: 'FPB dari 12 dan 18 adalah ....',
+        options: ['4', '6', '9', '12'],
+        answer: '6'
+      },
+      {
+        id: 'MAT-8',
+        subject: 'Matematika',
+        passage: 'Soal Latihan Matematika — Pecahan',
+        question: 'Hasil dari 1/2 + 1/4 adalah ....',
+        options: ['2/4', '2/6', '3/4', '1/4'],
+        answer: '3/4'
+      },
+
+      // --- BAHASA SUNDA (Sumber: SOAL B SUNDA.docx) ---
+      {
+        id: 'BS-1',
+        subject: 'Bahasa Sunda',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
+        question: 'Pupujian asalna tina kecap .....',
+        options: ['Pujian', 'Muji', 'Pupuji', 'Puji'],
+        answer: 'Puji'
+      },
+      {
+        id: 'BS-2',
+        subject: 'Bahasa Sunda',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
+        question: 'Sifat Allah anu teu disebutkeun dina conto pupujian Muji ka Gusti Allah nyaeta .....',
+        options: ['Maha Kawasa', 'Maha Jembar', 'Maha Welas', 'Maha Akbar'],
+        answer: 'Maha Jembar'
+      },
+      {
+        id: 'BS-3',
+        subject: 'Bahasa Sunda',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
+        question: 'Jelema nu sok cicing di masigit disebut .....',
+        options: ['Marbot', 'Muadin', 'Imam', 'Makmum'],
+        answer: 'Marbot'
+      },
+      {
+        id: 'BS-4',
+        subject: 'Bahasa Sunda',
+        passage: 'Pupujian Pepeling:\n"Eling-eling umat muslim muslimat\nHayu urang sholat berjamaah ashar"',
+        question: 'Waktu dikawihkeun conto pupujian pepeling di luhur dina waktu solat .....',
+        options: ['Ashar', 'Lohor', 'Maghrib', 'Subuh'],
+        answer: 'Ashar'
+      },
+      {
+        id: 'BS-5',
+        subject: 'Bahasa Sunda',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
+        question: 'Kumaha cara ngahemat cai .....',
+        options: [
+          'Dipakena dihambur-hambur',
+          'Dipareman keran cai lamun nges teu dipake',
+          'Diantepkeun sina ngagewor',
+          'Dipindahkeun kanu ember lamun cai dinu bak ngees pinuh'
+        ],
+        answer: 'Dipareman keran cai lamun nges teu dipake'
+      },
+      {
+        id: 'BS-6',
+        subject: 'Bahasa Sunda',
+        passage: 'Sono ka nu Jadi Lanceuk:\nRini masih kelas 4 SD, boga lanceuk hiji, umurna saluhureun opat taun, wastana Téh Irma Miyanti. Téh Irma sakolana kelas 2 SMP. Téh Irma di sakolana pintér, loba babaturan nu raresepeun. Di bumi ogé Téh Irma mah rajin, boh bébérés, boh mantuan masak ibu.',
+        question: 'Kelas sabaraha ari Rini téh?',
+        options: ['Kelas 4 SD', 'Kelas 2 SMP', 'Kelas 1 SD', 'Kelas 6 SD'],
+        answer: 'Kelas 4 SD'
+      },
+      {
+        id: 'BS-7',
+        subject: 'Bahasa Sunda',
+        passage: 'Sono ka nu Jadi Lanceuk:\nRini masih kelas 4 SD, boga lanceuk hiji, umurna saluhureun opat taun, wastana Téh Irma Miyanti.',
+        question: 'Saha ngaran lanceuk Rini téh?',
+        options: ['Téh Irma Miyanti', 'Téh Rini', 'Ibu', 'Sani'],
+        answer: 'Téh Irma Miyanti'
+      },
+
+      // --- PENDIDIKAN PANCASILA (Sumber: SOAL PENDIDIKAN PANCASILA.docx) ---
+      {
+        id: 'PP-1',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Setiap hari Lebaran, Made turut mengantarkan ketupat sayur ke rumah Dewi. Begitu pun sebaliknya, ketika hari raya Kuningan, Dewi mengantarkan tumpeng nasi kuning ke rumah Made.',
+        question: 'Berdasarkan cerita tersebut, mereka saling menghargai perbedaan dengan...',
+        options: [
+          'Sikap peduli dengan perilaku berbagai makanan',
+          'Sikap toleransi dengan perilaku menjaga keamanan dan ketertiban',
+          'Sikap tenggang rasa dengan perilaku saling silaturahmi',
+          'Sikap berkasih sayang dengan perilaku saling mendoakan'
+        ],
+        answer: 'Sikap tenggang rasa dengan perilaku saling silaturahmi'
+      },
+      {
+        id: 'PP-2',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Umumnya, masyarakat Indonesia memiliki makanan pokok berupa...',
+        options: ['Sagu dan jagung', 'Nasi dan roti', 'Roti dan jagung', 'Singkong dan ubi'],
+        answer: 'Sagu dan jagung'
+      },
+      {
+        id: 'PP-3',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Tari piring berasal dari...',
+        options: ['Jawa Barat', 'Sumatra Barat', 'Jawa Tengah', 'Kalimantan Selatan'],
+        answer: 'Sumatra Barat'
+      },
+      {
+        id: 'PP-4',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Tari Jaipong berasal dari...',
+        options: ['Jawa Barat', 'Sumatra Barat', 'Jawa Tengah', 'Kalimantan Selatan'],
+        answer: 'Jawa Barat'
+      },
+      {
+        id: 'PP-5',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Lagu "Gundul-Gundul Pacul" berasal dari...',
+        options: ['Jawa Tengah', 'Jawa Barat', 'Sumatra Barat', 'Kalimantan Selatan'],
+        answer: 'Jawa Tengah'
+      },
+      {
+        id: 'PP-6',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Lagu "Ampar-Ampar Pisang" berasal dari...',
+        options: ['Jawa Tengah', 'Jawa Barat', 'Sumatra Barat', 'Kalimantan Selatan'],
+        answer: 'Kalimantan Selatan'
+      },
+      {
+        id: 'PP-7',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Musyawarah merupakan salah satu bentuk pengamalan nilai-nilai Pancasila terutama sila...',
+        options: ['kelima', 'keempat', 'ketiga', 'kedua'],
+        answer: 'keempat'
+      },
+      {
+        id: 'PP-8',
+        subject: 'Pendidikan Pancasila',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
+        question: 'Apa yang harus dilakukan sebelum keluar dari ruang kelas?',
+        options: [
+          'Mengajak teman',
+          'Meminta izin kepada guru',
+          'Mencatat barang yang dibawa',
+          'Membayar biaya keluar'
+        ],
+        answer: 'Meminta izin kepada guru'
+      },
+
+      // --- PJOK (Sumber: SOAL PJOK.docx) ---
+      {
+        id: 'PJOK-1',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Kombinasi gerak lokomotor dan gerak manipulatif pada permainan sepak bola adalah ...',
+        options: [
+          'berjalan dan mengayun kaki',
+          'berlari dan memutar badan',
+          'berlari dan menendang bola',
+          'berlari dan melompat'
+        ],
+        answer: 'berlari dan menendang bola'
+      },
+      {
+        id: 'PJOK-2',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Kombinasi gerak lokomotor dan non lokomotor pada olahraga jalan cepat yaitu ...',
+        options: [
+          'berjalan dan mengayun lengan',
+          'berjalan dan berlari',
+          'berjalan dan melompat',
+          'berjalan dan menendang'
+        ],
+        answer: 'berjalan dan mengayun lengan'
+      },
+      {
+        id: 'PJOK-3',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Pada perlombaan lari cepat menggunakan start .....',
+        options: ['berdiri', 'Jongkok', 'melayang', 'Biasa'],
+        answer: 'Jongkok'
+      },
+      {
+        id: 'PJOK-4',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Urutan aba-aba start pada lari cepat yaitu .....',
+        options: [
+          'siap-ya-bersedia',
+          'bersedia-siap-ya',
+          'ya-bersedia-siap',
+          'bersedia-ya-siap'
+        ],
+        answer: 'bersedia-siap-ya'
+      },
+      {
+        id: 'PJOK-5',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Yang bukan termasuk macam-macam gerak langkah pada pencak silat adalah ....',
+        options: ['langkah biasa', 'langkah ingsutan', 'langkah angkatan', 'langkah lompatan'],
+        answer: 'langkah lompatan'
+      },
+      {
+        id: 'PJOK-6',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Gaya dada pada renang adalah gaya yang menyerupai gaya berenang hewan ....',
+        options: ['ular', 'katak', 'lumba-lumba', 'Buaya'],
+        answer: 'katak'
+      },
+      {
+        id: 'PJOK-7',
+        subject: 'PJOK',
+        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
+        question: 'Untuk menghindari cidera saat berenang kita harus melakukan ....',
+        options: ['pemanasan', 'minum', 'makan', 'Tidur'],
+        answer: 'pemanasan'
+      },
+      {
+        id: 'PJOK-8',
+        subject: 'PJOK',
+        passage: 'Andi bersama teman-temannya sedang bersepeda di jalan raya. Didik dan Heru bergurau dan kurang hati-hati saat bersepeda lalu mereka berdua jatuh dari sepeda karena bersenggolan. Lututnya didik berdarah, sedangkan Heru lengannya berdarah.',
+        question: 'Yang harus dilakukan Andi saat melihat luka teman-temannya yaitu ....',
+        options: [
+          'membilas luka dengan air bersih',
+          'membiarkan tanpa menolong',
+          'menutup dengan kaos kotor',
+          'menertawakan mereka'
+        ],
+        answer: 'membilas luka dengan air bersih'
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    const state = {
+      studentName: '',
+      username: '',
+      isAdmin: false,
+      activeSubjects: {
+        'IPAS': true,
+        'Matematika': true,
+        'Bahasa Sunda': true,
+        'Pendidikan Pancasila': true,
+        'PJOK': true
+      },
+      localTracking: {},
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      heartbeatInterval: null,
+      trackingPollInterval: null,
+      examActive: false,
+      cheatStatus: 'Aman',
+      violationCount: 0,
+      violationLogs: [],
+      lastViolationTime: 0
+    };
+
+    // DOM References
+    const loginView = document.getElementById('loginView');
+    const adminView = document.getElementById('adminView');
+    const instructionView = document.getElementById('instructionView');
+    const examView = document.getElementById('examView');
+    const resultView = document.getElementById('resultView');
+
+    const loginForm = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('usernameInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const loginError = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+
+    const subjectToggleGrid = document.getElementById('subjectToggleGrid');
+    const saveSubjectsBtn = document.getElementById('saveSubjectsBtn');
+    const adminSaveStatus = document.getElementById('adminSaveStatus');
+    const refreshTrackingBtn = document.getElementById('refreshTrackingBtn');
+    const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+    const trackingTableBody = document.getElementById('trackingTableBody');
+
+    const welcomeStudentTitle = document.getElementById('welcomeStudentTitle');
+    const totalQuestionsInfo = document.getElementById('totalQuestionsInfo');
+    const activeSubjectsText = document.getElementById('activeSubjectsText');
+    const instructionWarning = document.getElementById('instructionWarning');
+    const startExamBtn = document.getElementById('startExamBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    const headerSubjectBadge = document.getElementById('headerSubjectBadge');
+    const headerQuestionCounter = document.getElementById('headerQuestionCounter');
+    const headerStudentName = document.getElementById('headerStudentName');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    const cheatWarningBanner = document.getElementById('cheatWarningBanner');
+    const cheatWarningText = document.getElementById('cheatWarningText');
+    const dismissWarningBtn = document.getElementById('dismissWarningBtn');
+
+    const readingPassageText = document.getElementById('readingPassageText');
+    const questionNumberLabel = document.getElementById('questionNumberLabel');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const finishBtn = document.getElementById('finishBtn');
+
+    const resultBadge = document.getElementById('resultBadge');
+    const resultStudentLabel = document.getElementById('resultStudentLabel');
+    const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+    const scoreBreakdownDisplay = document.getElementById('scoreBreakdownDisplay');
+    const warningCountDisplay = document.getElementById('warningCountDisplay');
+    const cheatStatusDisplay = document.getElementById('cheatStatusDisplay');
+    const syncStatusDisplay = document.getElementById('syncStatusDisplay');
+    const violationLogBox = document.getElementById('violationLogBox');
+    const violationLogList = document.getElementById('violationLogList');
+    const backToLoginBtn = document.getElementById('backToLoginBtn');
+
+    const cheatModal = document.getElementById('cheatModal');
+    const cheatModalTitle = document.getElementById('cheatModalTitle');
+    const cheatModalDesc = document.getElementById('cheatModalDesc');
+    const closeCheatModalBtn = document.getElementById('closeCheatModalBtn');
+
+    closeCheatModalBtn.addEventListener('click', () => {
+      cheatModal.classList.add('hidden');
+    });
+
+    dismissWarningBtn.addEventListener('click', () => {
+      cheatWarningBanner.classList.add('hidden');
+    });
+
+    function showView(viewName) {
+      [loginView, adminView, instructionView, examView, resultView].forEach((el) => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+
+      const map = {
+        login: loginView,
+        admin: adminView,
+        instruction: instructionView,
+        exam: examView,
+        result: resultView
+      };
+      const target = map[viewName];
+      target.classList.remove('hidden');
+      if (viewName !== 'admin' && viewName !== 'exam') {
+        target.classList.add('flex');
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSec) {
+      const safe = Math.max(0, Number(totalSec || 0));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getActiveQuestions() {
+      return WORD_QUESTION_BANK.filter((q) => Boolean(state.activeSubjects[q.subject]));
+    }
+
+    function updateInstructionSummary() {
+      const enabledNames = SUBJECT_LIST.filter((s) => Boolean(state.activeSubjects[s]));
+      const activeQs = getActiveQuestions();
+      activeSubjectsText.textContent = enabledNames.length > 0 ? enabledNames.join(', ') : 'Tidak ada mapel aktif';
+      totalQuestionsInfo.textContent = `${activeQs.length} Soal`;
+    }
+
+    // =========================================================================
+    // LOGIN & PENGATURAN MATA PELAJARAN
+    // =========================================================================
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPwd = passwordInput.type === 'password';
+      passwordInput.type = isPwd ? 'text' : 'password';
+      togglePasswordBtn.textContent = isPwd ? 'Sembunyikan' : 'Tampilkan';
+    });
+
+    async function fetchRemoteConfig() {
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getConfig`, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.success && data.subjects) {
+          state.activeSubjects = Object.assign({}, state.activeSubjects, data.subjects);
+        }
+      } catch (_) {}
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.add('hidden');
+
+      const username = usernameInput.value.trim().toUpperCase();
+      const password = passwordInput.value.trim().toUpperCase();
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span>Memeriksa akun...</span>';
+
+      try {
+        const endpoint = `${APPS_SCRIPT_URL}?action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
+        const response = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        const result = await response.json();
+
+        if (result && result.success) {
+          state.username = result.username || username;
+          state.studentName = result.namaSiswa || username;
+          state.isAdmin = Boolean(result.isAdmin || state.username === 'GURU');
+          if (result.subjects) {
+            state.activeSubjects = Object.assign({}, state.activeSubjects, result.subjects);
+          }
+          onLoginSuccess();
+          return;
+        }
+
+        const localAcc = LOCAL_ACCOUNTS[username];
+        if (localAcc && localAcc.password === password) {
+          state.username = username;
+          state.studentName = localAcc.namaSiswa;
+          state.isAdmin = username === 'GURU';
+          await fetchRemoteConfig();
+          onLoginSuccess();
+        } else {
+          loginError.textContent = (result && result.message) || 'Username atau Password tidak ditemukan pada Sheet 1.';
+          loginError.classList.remove('hidden');
+        }
+      } catch (_) {
+        const localAcc = LOCAL_ACCOUNTS[username];
+        if (localAcc && localAcc.password === password) {
+          state.username = username;
+          state.studentName = localAcc.namaSiswa;
+          state.isAdmin = username === 'GURU';
+          onLoginSuccess();
+        } else {
+          loginError.textContent = 'Username atau Password tidak cocok dengan data Sheet 1.';
+          loginError.classList.remove('hidden');
+        }
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<span>Login</span><span>→</span>';
+      }
+    });
+
+    function onLoginSuccess() {
+      if (state.isAdmin) {
+        renderSubjectToggles();
+        showView('admin');
+        loadLiveTracking();
+        clearInterval(state.trackingPollInterval);
+        state.trackingPollInterval = setInterval(loadLiveTracking, 8000);
+      } else {
+        welcomeStudentTitle.textContent = `Selamat Datang, ${state.studentName}`;
+        updateInstructionSummary();
+        instructionWarning.classList.add('hidden');
+        showView('instruction');
+      }
+    }
+
+    function renderSubjectToggles() {
+      subjectToggleGrid.innerHTML = '';
+      SUBJECT_LIST.forEach((subj) => {
+        const isChecked = Boolean(state.activeSubjects[subj]);
+        const card = document.createElement('label');
+        card.className = `flex items-center justify-between gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
+          isChecked ? 'bg-brand-50/70 border-brand-300' : 'bg-slate-50 border-slate-200'
+        }`;
+        card.innerHTML = `
+          <span class="font-bold text-xs sm:text-sm text-slate-800">${subj}</span>
+          <input type="checkbox" data-subj="${subj}" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-brand-600 rounded" />
+        `;
+        subjectToggleGrid.appendChild(card);
+      });
+    }
+
+    saveSubjectsBtn.addEventListener('click', async () => {
+      const updated = {};
+      subjectToggleGrid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        updated[cb.dataset.subj] = cb.checked;
+      });
+      state.activeSubjects = Object.assign({}, state.activeSubjects, updated);
+      adminSaveStatus.textContent = 'Menyimpan...';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'setSubjects',
+            subjects: state.activeSubjects
+          })
+        });
+        adminSaveStatus.textContent = 'Pengaturan mata pelajaran tersimpan!';
+      } catch (_) {
+        adminSaveStatus.textContent = 'Tersimpan secara lokal';
+      }
+    });
+
+    async function loadLiveTracking() {
+      let rows = [];
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getTracking`, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.tracking)) {
+          rows = data.tracking;
+        }
+      } catch (_) {}
+
+      const localRows = Object.values(state.localTracking);
+      const mergedMap = {};
+      localRows.forEach((r) => {
+        mergedMap[r.username || r.namaSiswa] = r;
+      });
+      rows.forEach((r) => {
+        mergedMap[r.username || r.namaSiswa] = r;
+      });
+
+      const finalRows = Object.values(mergedMap);
+      if (finalRows.length === 0) {
+        trackingTableBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-6 text-center text-slate-400">Belum ada peserta yang masuk ujian.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      trackingTableBody.innerHTML = finalRows.map((item) => {
+        const warnCount = Number(item.jumlahPeringatan || 0);
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-3 font-bold text-slate-900">${item.namaSiswa || '-'}</td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                item.statusUjian === 'Selesai Ujian'
+                  ? 'bg-emerald-100 text-emerald-800'
+                  : 'bg-indigo-100 text-indigo-800'
+              }">${item.statusUjian || 'Sedang Ujian'}</span>
+            </td>
+            <td class="py-3 px-3 font-mono font-bold text-slate-700">${item.sisaWaktu || '-'}</td>
+            <td class="py-3 px-3 font-bold ${warnCount > 0 ? 'text-amber-700' : 'text-slate-600'}">${warnCount}x</td>
+            <td class="py-3 px-3 text-xs font-semibold ${warnCount > 0 ? 'text-amber-800' : 'text-emerald-700'}">${item.statusKecurangan || 'Aman'}</td>
+            <td class="py-3 px-3 font-bold text-slate-800">${item.skorBenar !== undefined ? item.skorBenar : '-'}/${item.totalSoal !== undefined ? item.totalSoal : '-'}</td>
+            <td class="py-3 px-3 font-extrabold text-brand-700">${item.nilaiAkhir !== undefined ? item.nilaiAkhir : '-'}</td>
+            <td class="py-3 px-3 text-xs text-slate-400">${item.updateTerakhir || '-'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    refreshTrackingBtn.addEventListener('click', loadLiveTracking);
+
+    function resetToLogin() {
+      clearInterval(state.trackingPollInterval);
+      clearInterval(state.timerInterval);
+      clearInterval(state.heartbeatInterval);
+      state.examActive = false;
+      loginForm.reset();
+      showView('login');
+    }
+
+    logoutBtn.addEventListener('click', resetToLogin);
+    adminLogoutBtn.addEventListener('click', resetToLogin);
+
+    // =========================================================================
+    // LIVE TRACKING HEARTBEAT
+    // =========================================================================
+    function recordTracking(extra = {}) {
+      const payload = {
+        username: state.username,
+        namaSiswa: state.studentName,
+        statusUjian: state.examActive ? 'Sedang Ujian' : 'Selesai Ujian',
+        sisaWaktu: formatTime(state.remainingSeconds),
+        jumlahPeringatan: state.violationCount,
+        statusKecurangan: state.cheatStatus,
+        timestamp: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+        ...extra
+      };
+      state.localTracking[state.username || state.studentName] = payload;
+
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'heartbeat',
+          ...payload
+        })
+      }).catch(() => {});
+    }
+
+    // =========================================================================
+    // MULAI UJIAN, PENGACAKAN & BATAS MINIMAL 50 MENIT
+    // =========================================================================
+    startExamBtn.addEventListener('click', () => {
+      const activePool = getActiveQuestions();
+      if (activePool.length === 0) {
+        instructionWarning.textContent = 'Belum ada mata pelajaran yang diaktifkan oleh Guru.';
+        instructionWarning.classList.remove('hidden');
+        return;
+      }
+
+      state.questions = shuffleArray(activePool).map((q) => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+      state.currentIndex = 0;
+      state.answers = {};
+      state.remainingSeconds = EXAM_DURATION_SECONDS;
+      state.elapsedSeconds = 0;
+      state.examActive = true;
+      state.cheatStatus = 'Aman';
+      state.violationCount = 0;
+      state.violationLogs = [];
+      state.lastViolationTime = 0;
+
+      cheatWarningBanner.classList.add('hidden');
+      cheatModal.classList.add('hidden');
+      headerStudentName.textContent = state.studentName;
+
+      showView('exam');
+      renderQuestion();
+      updateFinishButtonState();
+      startTimer();
+
+      recordTracking({ statusUjian: 'Sedang Ujian' });
+      clearInterval(state.heartbeatInterval);
+      state.heartbeatInterval = setInterval(() => {
+        if (state.examActive) {
+          recordTracking({ statusUjian: 'Sedang Ujian' });
+        }
+      }, 10000);
+    });
+
+    function updateFinishButtonState() {
+      const canFinish = state.elapsedSeconds >= MIN_COMPLETION_SECONDS || state.remainingSeconds <= 0;
+      finishBtn.disabled = !canFinish;
+      if (canFinish) {
+        finishBtn.textContent = 'Selesai Ujian';
+      } else {
+        const waitSec = Math.max(0, MIN_COMPLETION_SECONDS - state.elapsedSeconds);
+        const waitMin = Math.ceil(waitSec / 60);
+        finishBtn.textContent = `Selesai (Min. ${waitMin}m lagi)`;
+      }
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      timerDisplay.textContent = formatTime(state.remainingSeconds);
+
+      state.timerInterval = setInterval(() => {
+        if (!state.examActive) return;
+        state.remainingSeconds = Math.max(0, state.remainingSeconds - 1);
+        state.elapsedSeconds += 1;
+        timerDisplay.textContent = formatTime(state.remainingSeconds);
+
+        if (state.remainingSeconds <= 300) {
+          timerDisplay.classList.remove('text-emerald-400');
+          timerDisplay.classList.add('text-rose-400');
+        } else {
+          timerDisplay.classList.remove('text-rose-400');
+          timerDisplay.classList.add('text-emerald-400');
+        }
+
+        updateFinishButtonState();
+
+        if (state.remainingSeconds <= 0) {
+          finishExam('Waktu Habis');
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // SATU SOAL PER HALAMAN
+    // =========================================================================
+    function renderQuestion() {
+      const total = state.questions.length;
+      const q = state.questions[state.currentIndex];
+      const selected = state.answers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      headerSubjectBadge.textContent = q.subject;
+      headerQuestionCounter.textContent = `Soal ${state.currentIndex + 1}/${total}`;
+      readingPassageText.textContent = q.passage;
+      questionNumberLabel.textContent = `Pertanyaan No. ${state.currentIndex + 1} • ${q.subject}`;
+      questionText.textContent = q.question;
+
+      optionsContainer.innerHTML = '';
+      q.shuffledOptions.forEach((opt, idx) => {
+        const isSelected = selected === opt;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'w-full text-left rounded-2xl p-3.5 sm:p-4 border-2 border-brand-600 bg-brand-50/90 text-slate-900 shadow-xs flex items-center gap-3.5 transition'
+          : 'w-full text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-white hover:border-brand-300 hover:bg-slate-50 text-slate-800 flex items-center gap-3.5 transition';
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700'
+          }">${letters[idx] || idx + 1}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug">${opt}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.answers[q.id] = opt;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      prevBtn.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      nextBtn.classList.toggle('hidden', isLast);
+      finishBtn.classList.toggle('hidden', !isLast);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener('click', () => {
+      if (state.elapsedSeconds < MIN_COMPLETION_SECONDS && state.remainingSeconds > 0) {
+        const waitMin = Math.ceil((MIN_COMPLETION_SECONDS - state.elapsedSeconds) / 60);
+        cheatModalTitle.textContent = 'Belum Mencapai Minimal 50 Menit';
+        cheatModalDesc.textContent = `Minimal pengerjaan ujian adalah 50 menit. Anda masih perlu mengerjakan sekitar ${waitMin} menit lagi sebelum dapat menyelesaikan ujian.`;
+        cheatModal.classList.remove('hidden');
+        return;
+      }
+      finishExam('');
+    });
+
+    // =========================================================================
+    // PERINGATAN TERUS-MENERUS TANPA MENGELUARKAN PESERTA
+    // =========================================================================
+    function issueContinuousWarning(reason) {
+      if (!state.examActive) return;
+
+      const now = Date.now();
+      if (now - state.lastViolationTime < 900) return;
+      state.lastViolationTime = now;
+
+      state.violationCount += 1;
+      const waktuCatat = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' });
+      const logEntry = `[${waktuCatat}] ${reason}`;
+      state.violationLogs.push(logEntry);
+      state.cheatStatus = `Peringatan (${state.violationCount}x): ${reason}`;
+
+      const msg = `Peringatan ke-${state.violationCount}: ${reason}. Anda tetap berada di ujian, pelanggaran dicatat.`;
+      cheatWarningText.textContent = msg;
+      cheatWarningBanner.classList.remove('hidden');
+
+      cheatModalTitle.textContent = `Peringatan Ke-${state.violationCount}`;
+      cheatModalDesc.textContent = `${reason} terdeteksi. Ujian tidak dikeluarkan, namun status kecurangan dan jumlah peringatan akan tercatat pada hasil ujian.`;
+      cheatModal.classList.remove('hidden');
+
+      recordTracking({ statusUjian: 'Sedang Ujian' });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (state.examActive && document.hidden) {
+        issueContinuousWarning('Keluar / Pindah Tab / Minimize Layar');
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      if (state.examActive) {
+        setTimeout(() => {
+          if (state.examActive && !document.hasFocus()) {
+            issueContinuousWarning('Jendela Ujian Kehilangan Fokus / Pindah Aplikasi');
+          }
+        }, 250);
+      }
+    });
+
+    function isSplitWindow() {
+      const innerW = window.innerWidth;
+      const innerH = window.innerHeight;
+      const availW = screen.availWidth || window.screen.width || innerW;
+      const availH = screen.availHeight || window.screen.height || innerH;
+      const desktopSplit = availW >= 768 && innerW < availW * 0.62;
+      const mobileSplit = availW < 768 && innerH < availH * 0.62;
+      return desktopSplit || mobileSplit;
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.examActive && isSplitWindow()) {
+        issueContinuousWarning('Layar Terbelah / Ukuran Layar Tidak Penuh');
+      }
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      if (state.examActive) e.preventDefault();
+    });
+
+    document.addEventListener('copy', (e) => {
+      if (state.examActive) e.preventDefault();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.examActive) return;
+      const key = e.key.toLowerCase();
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+        (e.ctrlKey && ['u', 'c', 'v', 'x', 'a', 'p'].includes(key))
+      ) {
+        e.preventDefault();
+        issueContinuousWarning('Menekan Tombol Pintasan Terlarang');
+      }
+    });
+
+    // =========================================================================
+    // SELESAI UJIAN, TAMPILKAN HASIL & KIRIM KE SHEET 2
+    // =========================================================================
+    async function finishExam(overrideReason = '') {
+      if (!state.examActive) return;
+      state.examActive = false;
+      clearInterval(state.timerInterval);
+      clearInterval(state.heartbeatInterval);
+      cheatWarningBanner.classList.add('hidden');
+      cheatModal.classList.add('hidden');
+
+      if (overrideReason && state.violationCount === 0) {
+        state.cheatStatus = overrideReason;
+      }
+
+      const totalSoal = state.questions.length;
+      let skorBenar = 0;
+      state.questions.forEach((q) => {
+        if (state.answers[q.id] === q.answer) {
+          skorBenar += 1;
+        }
+      });
+
+      const nilaiAkhir = totalSoal > 0
+        ? Number(((skorBenar / totalSoal) * 100).toFixed(2))
+        : 0;
+      const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+
+      resultStudentLabel.textContent = `${state.studentName} (${state.username})`;
+      finalScoreDisplay.textContent = String(nilaiAkhir);
+      scoreBreakdownDisplay.textContent = `Skor Benar: ${skorBenar} dari ${totalSoal} soal`;
+      warningCountDisplay.textContent = `${state.violationCount}x`;
+      cheatStatusDisplay.textContent = state.cheatStatus;
+
+      if (state.violationCount > 0) {
+        resultBadge.textContent = 'Ujian Selesai (Tercatat Peringatan)';
+        resultBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800';
+        cheatStatusDisplay.className = 'font-bold text-amber-700';
+        violationLogBox.classList.remove('hidden');
+        violationLogList.innerHTML = state.violationLogs.map((l) => `<li>${l}</li>`).join('');
+      } else {
+        resultBadge.textContent = 'Ujian Selesai';
+        resultBadge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800';
+        cheatStatusDisplay.className = 'font-bold text-emerald-700';
+        violationLogBox.classList.add('hidden');
+      }
+
+      showView('result');
+
+      const payload = {
+        timestamp,
+        username: state.username,
+        namaSiswa: state.studentName,
+        skorBenar,
+        totalSoal,
+        nilaiAkhir,
+        jumlahPeringatan: state.violationCount,
+        sisaWaktu: formatTime(state.remainingSeconds),
+        statusKecurangan: state.cheatStatus
+      };
+
+      recordTracking({
+        statusUjian: 'Selesai Ujian',
+        skorBenar,
+        totalSoal,
+        nilaiAkhir
+      });
+
+      syncStatusDisplay.textContent = 'Mengirim ke Sheet 2...';
+      syncStatusDisplay.className = 'font-semibold text-amber-700';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'submit',
+            ...payload
+          })
+        });
+        syncStatusDisplay.textContent = 'Terkirim ke Sheet 2';
+        syncStatusDisplay.className = 'font-semibold text-emerald-700';
+      } catch (_) {
+        syncStatusDisplay.textContent = 'Gagal mengirim ke Sheet 2';
+        syncStatusDisplay.className = 'font-semibold text-rose-600';
+      }
+    }
+
+    backToLoginBtn.addEventListener('click', resetToLogin);
+
+    showView('login');
+  </script>
+</body>
+</html>
