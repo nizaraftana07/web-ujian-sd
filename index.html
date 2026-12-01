@@ -50,8 +50,7 @@
             Portal Ujian Akhir Semester Online & Panel Guru
           </h1>
           <p class="mt-3 text-indigo-100 text-sm sm:text-base leading-relaxed">
-            Mencakup soal beserta teks bacaan dari dokumen untuk mata pelajaran
-            <strong>IPAS</strong>, <strong>Matematika</strong>, <strong>Bahasa Sunda</strong>,
+            Mencakup soal dari dokumen <strong>IPAS</strong>, <strong>Matematika</strong>, <strong>Bahasa Sunda</strong>,
             <strong>Pendidikan Pancasila</strong>, dan <strong>PJOK</strong>.
           </p>
 
@@ -61,8 +60,8 @@
               <div class="text-indigo-100 mt-0.5">60 Menit • Min. 50 Menit</div>
             </div>
             <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15">
-              <div class="font-bold">Monitoring & Mapel</div>
-              <div class="text-indigo-100 mt-0.5">Live Tracking & Atur Mapel</div>
+              <div class="font-bold">Lanjut Otomatis</div>
+              <div class="text-indigo-100 mt-0.5">Simpan Progres Saat Keluar</div>
             </div>
           </div>
         </div>
@@ -167,13 +166,12 @@
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <!-- Pengaturan Mata Pelajaran Aktif / Tidak Aktif -->
       <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">Status Mata Pelajaran Ujian</h2>
             <p class="text-xs sm:text-sm text-slate-500">
-              Centang / aktifkan mata pelajaran yang ingin diujikan kepada peserta.
+              Siswa hanya akan melihat dan mengerjakan mata pelajaran yang diaktifkan di bawah ini.
             </p>
           </div>
           <span id="adminSaveStatus" class="text-xs font-bold text-emerald-700"></span>
@@ -192,7 +190,6 @@
         </div>
       </div>
 
-      <!-- Live Tracking Peserta Ujian -->
       <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
@@ -247,6 +244,10 @@
         </div>
       </div>
 
+      <div id="resumeNoticeBox" class="hidden mt-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-900 p-4 text-xs sm:text-sm font-semibold">
+        Progres ujian sebelumnya ditemukan. Klik <strong>Lanjutkan Ujian</strong> untuk melanjutkan dari soal dan waktu terakhir Anda membuka halaman ujian.
+      </div>
+
       <div class="mt-6 space-y-3.5 text-sm sm:text-base text-slate-700">
         <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
           <span class="font-bold text-brand-700">1.</span>
@@ -260,11 +261,11 @@
         </div>
         <div class="flex gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">
           <span class="font-bold">3.</span>
-          <p><strong>Minimal Pengerjaan 50 Menit:</strong> Ujian baru bisa diselesaikan setelah waktu berjalan minimal <strong>50 menit</strong> (atau ketika waktu 60 menit habis). Sebelum 50 menit, tombol selesai terkunci.</p>
+          <p><strong>Minimal Pengerjaan 50 Menit:</strong> Ujian baru bisa diselesaikan setelah waktu berjalan minimal <strong>50 menit</strong> (atau ketika waktu 60 menit habis).</p>
         </div>
         <div class="flex gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
           <span class="font-bold text-brand-700">4.</span>
-          <p><strong>Peringatan Kecurangan:</strong> Jika keluar/pindah tab, <em>minimize</em>, atau membelah layar, sistem akan menampilkan <strong>peringatan terus-menerus tanpa mengeluarkan Anda</strong>. Seluruh peringatan, skor, dan hasil ujian akan dicatat dan dapat dilihat.</p>
+          <p><strong>Peringatan & Lanjut Otomatis:</strong> Keluar/pindah tab akan memberi peringatan terus-menerus tanpa mengeluarkan peserta. Jika web tertutup/keluar, progres tersimpan dan dapat dilanjutkan dari posisi terakhir.</p>
         </div>
       </div>
 
@@ -318,7 +319,6 @@
       </div>
     </header>
 
-    <!-- Banner Peringatan Berulang (Tidak Mengeluarkan Peserta) -->
     <div id="cheatWarningBanner" class="hidden bg-amber-500 text-slate-950 px-4 py-2.5 text-xs sm:text-sm font-bold shadow">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
         <span id="cheatWarningText">Peringatan: Terdeteksi aktivitas keluar/pindah layar!</span>
@@ -453,6 +453,8 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwj8RbZFmHI466HhDlpDWf2zW0-rCLAdoRk1Hp-UbGt156UKS_QThIDaKew5dHRtCSl/exec';
     const EXAM_DURATION_SECONDS = 60 * 60; // Total 60 menit
     const MIN_COMPLETION_SECONDS = 50 * 60; // Minimal pengerjaan 50 menit (3000 detik)
+    const STORAGE_SUBJECTS_KEY = 'UAS4SD_ACTIVE_SUBJECTS_V1';
+    const STORAGE_PROGRESS_PREFIX = 'UAS4SD_PROGRESS_V1_';
 
     const SUBJECT_LIST = [
       'IPAS',
@@ -499,11 +501,8 @@
       return acc;
     }, {});
 
-    // =========================================================================
-    // BANK SOAL DARI DOKUMEN LAMPIRAN (IPAS, MATEMATIKA, B. SUNDA, PANCASILA, PJOK)
-    // =========================================================================
     const WORD_QUESTION_BANK = [
-      // --- IPAS (Sumber: SOALIPAS.docx) ---
+      // --- IPAS ---
       {
         id: 'IPAS-1',
         subject: 'IPAS',
@@ -546,55 +545,8 @@
         options: ['enzim', 'asam benzoate', 'klorofil', 'asam amino'],
         answer: 'klorofil'
       },
-      {
-        id: 'IPAS-5',
-        subject: 'IPAS',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
-        question: 'Bunga biasanya memiliki warna yang mencolok sehingga akan menarik serangga dan kupu-kupu. Pernyataan yang tepat tentang proses penyerbukan adalah ....',
-        options: [
-          'penyerbukan merupakan proses jatuh dan menempelnya serbuk sari ke kepala putik',
-          'penyerbukan selalu membutuhkan perantara hewan khususnya serangga dan kupu-kupu',
-          'penyerbukan pada bunga dibantu oleh sinar matahari',
-          'proses penyerbukan melibatkan bunga-bunga yang sejenis atau tidak sejenis'
-        ],
-        answer: 'penyerbukan merupakan proses jatuh dan menempelnya serbuk sari ke kepala putik'
-      },
-      {
-        id: 'IPAS-6',
-        subject: 'IPAS',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
-        question: 'Contoh kelompok bunga yang pada satu tangkainya terdapat lebih dari satu bunga (bunga majemuk) adalah ....',
-        options: [
-          'bunga mawar, bunga tulip, bunga sepatu',
-          'bunga anggrek, bunga merak, bunga bougenville',
-          'bunga eidelweiss, bunga tulip, bunga mawar',
-          'bunga mawar, bunga tulip, bunga anggrek'
-        ],
-        answer: 'bunga anggrek, bunga merak, bunga bougenville'
-      },
-      {
-        id: 'IPAS-7',
-        subject: 'IPAS',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
-        question: 'Buah dapat berfungsi untuk menyimpan cadangan makanan. Hal ini tampak pada tanaman ....',
-        options: ['pepaya', 'singkong', 'tebu', 'kentang'],
-        answer: 'pepaya'
-      },
-      {
-        id: 'IPAS-8',
-        subject: 'IPAS',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (IPAS)',
-        question: 'Air yang bisa disimpan di dalam gelas atau botol atau udara yang bisa memenuhi paru-paru manusia atau ruangan. Pernyataan yang benar berkaitan dengan hal tersebut adalah ....',
-        options: [
-          'materi memiliki massa',
-          'materi memiliki volume tertentu',
-          'materi bersifat sementara',
-          'materi berwujud suatu benda'
-        ],
-        answer: 'materi memiliki massa'
-      },
 
-      // --- MATEMATIKA (Sumber: SOA MATEMATIKA.docx) ---
+      // --- MATEMATIKA ---
       {
         id: 'MAT-1',
         subject: 'Matematika',
@@ -622,45 +574,13 @@
       {
         id: 'MAT-4',
         subject: 'Matematika',
-        passage: 'Soal Latihan Matematika — Mengubah Pecahan Biasa ke Persen',
-        question: 'Pecahan 3/4 jika diubah ke persen menjadi ....',
-        options: ['34%', '75%', '50%', '30%'],
-        answer: '75%'
-      },
-      {
-        id: 'MAT-5',
-        subject: 'Matematika',
-        passage: 'Soal Latihan Matematika — Operasi Hitung Bilangan Bulat',
-        question: 'Hasil dari 2.345 + 1.278 adalah ....',
-        options: ['3.513', '3.623', '3.633', '4.623'],
-        answer: '3.623'
-      },
-      {
-        id: 'MAT-6',
-        subject: 'Matematika',
         passage: 'Soal Latihan Matematika — KPK dan FPB',
         question: 'KPK dari 6 dan 8 adalah ....',
         options: ['12', '18', '24', '48'],
         answer: '24'
       },
-      {
-        id: 'MAT-7',
-        subject: 'Matematika',
-        passage: 'Soal Latihan Matematika — KPK dan FPB',
-        question: 'FPB dari 12 dan 18 adalah ....',
-        options: ['4', '6', '9', '12'],
-        answer: '6'
-      },
-      {
-        id: 'MAT-8',
-        subject: 'Matematika',
-        passage: 'Soal Latihan Matematika — Pecahan',
-        question: 'Hasil dari 1/2 + 1/4 adalah ....',
-        options: ['2/4', '2/6', '3/4', '1/4'],
-        answer: '3/4'
-      },
 
-      // --- BAHASA SUNDA (Sumber: SOAL B SUNDA.docx) ---
+      // --- BAHASA SUNDA ---
       {
         id: 'BS-1',
         subject: 'Bahasa Sunda',
@@ -673,20 +593,12 @@
         id: 'BS-2',
         subject: 'Bahasa Sunda',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
-        question: 'Sifat Allah anu teu disebutkeun dina conto pupujian Muji ka Gusti Allah nyaeta .....',
-        options: ['Maha Kawasa', 'Maha Jembar', 'Maha Welas', 'Maha Akbar'],
-        answer: 'Maha Jembar'
-      },
-      {
-        id: 'BS-3',
-        subject: 'Bahasa Sunda',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
         question: 'Jelema nu sok cicing di masigit disebut .....',
         options: ['Marbot', 'Muadin', 'Imam', 'Makmum'],
         answer: 'Marbot'
       },
       {
-        id: 'BS-4',
+        id: 'BS-3',
         subject: 'Bahasa Sunda',
         passage: 'Pupujian Pepeling:\n"Eling-eling umat muslim muslimat\nHayu urang sholat berjamaah ashar"',
         question: 'Waktu dikawihkeun conto pupujian pepeling di luhur dina waktu solat .....',
@@ -694,28 +606,7 @@
         answer: 'Ashar'
       },
       {
-        id: 'BS-5',
-        subject: 'Bahasa Sunda',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Bahasa Sunda)',
-        question: 'Kumaha cara ngahemat cai .....',
-        options: [
-          'Dipakena dihambur-hambur',
-          'Dipareman keran cai lamun nges teu dipake',
-          'Diantepkeun sina ngagewor',
-          'Dipindahkeun kanu ember lamun cai dinu bak ngees pinuh'
-        ],
-        answer: 'Dipareman keran cai lamun nges teu dipake'
-      },
-      {
-        id: 'BS-6',
-        subject: 'Bahasa Sunda',
-        passage: 'Sono ka nu Jadi Lanceuk:\nRini masih kelas 4 SD, boga lanceuk hiji, umurna saluhureun opat taun, wastana Téh Irma Miyanti. Téh Irma sakolana kelas 2 SMP. Téh Irma di sakolana pintér, loba babaturan nu raresepeun. Di bumi ogé Téh Irma mah rajin, boh bébérés, boh mantuan masak ibu.',
-        question: 'Kelas sabaraha ari Rini téh?',
-        options: ['Kelas 4 SD', 'Kelas 2 SMP', 'Kelas 1 SD', 'Kelas 6 SD'],
-        answer: 'Kelas 4 SD'
-      },
-      {
-        id: 'BS-7',
+        id: 'BS-4',
         subject: 'Bahasa Sunda',
         passage: 'Sono ka nu Jadi Lanceuk:\nRini masih kelas 4 SD, boga lanceuk hiji, umurna saluhureun opat taun, wastana Téh Irma Miyanti.',
         question: 'Saha ngaran lanceuk Rini téh?',
@@ -723,7 +614,7 @@
         answer: 'Téh Irma Miyanti'
       },
 
-      // --- PENDIDIKAN PANCASILA (Sumber: SOAL PENDIDIKAN PANCASILA.docx) ---
+      // --- PENDIDIKAN PANCASILA ---
       {
         id: 'PP-1',
         subject: 'Pendidikan Pancasila',
@@ -741,44 +632,12 @@
         id: 'PP-2',
         subject: 'Pendidikan Pancasila',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
-        question: 'Umumnya, masyarakat Indonesia memiliki makanan pokok berupa...',
-        options: ['Sagu dan jagung', 'Nasi dan roti', 'Roti dan jagung', 'Singkong dan ubi'],
-        answer: 'Sagu dan jagung'
-      },
-      {
-        id: 'PP-3',
-        subject: 'Pendidikan Pancasila',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
         question: 'Tari piring berasal dari...',
         options: ['Jawa Barat', 'Sumatra Barat', 'Jawa Tengah', 'Kalimantan Selatan'],
         answer: 'Sumatra Barat'
       },
       {
-        id: 'PP-4',
-        subject: 'Pendidikan Pancasila',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
-        question: 'Tari Jaipong berasal dari...',
-        options: ['Jawa Barat', 'Sumatra Barat', 'Jawa Tengah', 'Kalimantan Selatan'],
-        answer: 'Jawa Barat'
-      },
-      {
-        id: 'PP-5',
-        subject: 'Pendidikan Pancasila',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
-        question: 'Lagu "Gundul-Gundul Pacul" berasal dari...',
-        options: ['Jawa Tengah', 'Jawa Barat', 'Sumatra Barat', 'Kalimantan Selatan'],
-        answer: 'Jawa Tengah'
-      },
-      {
-        id: 'PP-6',
-        subject: 'Pendidikan Pancasila',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
-        question: 'Lagu "Ampar-Ampar Pisang" berasal dari...',
-        options: ['Jawa Tengah', 'Jawa Barat', 'Sumatra Barat', 'Kalimantan Selatan'],
-        answer: 'Kalimantan Selatan'
-      },
-      {
-        id: 'PP-7',
+        id: 'PP-3',
         subject: 'Pendidikan Pancasila',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
         question: 'Musyawarah merupakan salah satu bentuk pengamalan nilai-nilai Pancasila terutama sila...',
@@ -786,7 +645,7 @@
         answer: 'keempat'
       },
       {
-        id: 'PP-8',
+        id: 'PP-4',
         subject: 'Pendidikan Pancasila',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (Pendidikan Pancasila)',
         question: 'Apa yang harus dilakukan sebelum keluar dari ruang kelas?',
@@ -799,7 +658,7 @@
         answer: 'Meminta izin kepada guru'
       },
 
-      // --- PJOK (Sumber: SOAL PJOK.docx) ---
+      // --- PJOK ---
       {
         id: 'PJOK-1',
         subject: 'PJOK',
@@ -817,46 +676,12 @@
         id: 'PJOK-2',
         subject: 'PJOK',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
-        question: 'Kombinasi gerak lokomotor dan non lokomotor pada olahraga jalan cepat yaitu ...',
-        options: [
-          'berjalan dan mengayun lengan',
-          'berjalan dan berlari',
-          'berjalan dan melompat',
-          'berjalan dan menendang'
-        ],
-        answer: 'berjalan dan mengayun lengan'
-      },
-      {
-        id: 'PJOK-3',
-        subject: 'PJOK',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
         question: 'Pada perlombaan lari cepat menggunakan start .....',
         options: ['berdiri', 'Jongkok', 'melayang', 'Biasa'],
         answer: 'Jongkok'
       },
       {
-        id: 'PJOK-4',
-        subject: 'PJOK',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
-        question: 'Urutan aba-aba start pada lari cepat yaitu .....',
-        options: [
-          'siap-ya-bersedia',
-          'bersedia-siap-ya',
-          'ya-bersedia-siap',
-          'bersedia-ya-siap'
-        ],
-        answer: 'bersedia-siap-ya'
-      },
-      {
-        id: 'PJOK-5',
-        subject: 'PJOK',
-        passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
-        question: 'Yang bukan termasuk macam-macam gerak langkah pada pencak silat adalah ....',
-        options: ['langkah biasa', 'langkah ingsutan', 'langkah angkatan', 'langkah lompatan'],
-        answer: 'langkah lompatan'
-      },
-      {
-        id: 'PJOK-6',
+        id: 'PJOK-3',
         subject: 'PJOK',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
         question: 'Gaya dada pada renang adalah gaya yang menyerupai gaya berenang hewan ....',
@@ -864,42 +689,44 @@
         answer: 'katak'
       },
       {
-        id: 'PJOK-7',
+        id: 'PJOK-4',
         subject: 'PJOK',
         passage: 'Sumatif Akhir Semester Gasal — Kelas IV (PJOK)',
         question: 'Untuk menghindari cidera saat berenang kita harus melakukan ....',
         options: ['pemanasan', 'minum', 'makan', 'Tidur'],
         answer: 'pemanasan'
-      },
-      {
-        id: 'PJOK-8',
-        subject: 'PJOK',
-        passage: 'Andi bersama teman-temannya sedang bersepeda di jalan raya. Didik dan Heru bergurau dan kurang hati-hati saat bersepeda lalu mereka berdua jatuh dari sepeda karena bersenggolan. Lututnya didik berdarah, sedangkan Heru lengannya berdarah.',
-        question: 'Yang harus dilakukan Andi saat melihat luka teman-temannya yaitu ....',
-        options: [
-          'membilas luka dengan air bersih',
-          'membiarkan tanpa menolong',
-          'menutup dengan kaos kotor',
-          'menertawakan mereka'
-        ],
-        answer: 'membilas luka dengan air bersih'
       }
     ];
 
-    // =========================================================================
-    // STATE APLIKASI
-    // =========================================================================
-    const state = {
-      studentName: '',
-      username: '',
-      isAdmin: false,
-      activeSubjects: {
+    function loadSavedSubjectsLocal() {
+      const defaults = {
         'IPAS': true,
         'Matematika': true,
         'Bahasa Sunda': true,
         'Pendidikan Pancasila': true,
         'PJOK': true
-      },
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_SUBJECTS_KEY);
+        if (!raw) return defaults;
+        return Object.assign({}, defaults, JSON.parse(raw));
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function saveSubjectsLocal(subjMap) {
+      try {
+        localStorage.setItem(STORAGE_SUBJECTS_KEY, JSON.stringify(subjMap));
+      } catch (_) {}
+    }
+
+    const state = {
+      studentName: '',
+      username: '',
+      isAdmin: false,
+      activeSubjects: loadSavedSubjectsLocal(),
+      savedResumeData: null,
       localTracking: {},
       questions: [],
       currentIndex: 0,
@@ -916,7 +743,6 @@
       lastViolationTime: 0
     };
 
-    // DOM References
     const loginView = document.getElementById('loginView');
     const adminView = document.getElementById('adminView');
     const instructionView = document.getElementById('instructionView');
@@ -940,6 +766,7 @@
     const welcomeStudentTitle = document.getElementById('welcomeStudentTitle');
     const totalQuestionsInfo = document.getElementById('totalQuestionsInfo');
     const activeSubjectsText = document.getElementById('activeSubjectsText');
+    const resumeNoticeBox = document.getElementById('resumeNoticeBox');
     const instructionWarning = document.getElementById('instructionWarning');
     const startExamBtn = document.getElementById('startExamBtn');
     const logoutBtn = document.getElementById('logoutBtn');
@@ -1025,16 +852,81 @@
       return WORD_QUESTION_BANK.filter((q) => Boolean(state.activeSubjects[q.subject]));
     }
 
-    function updateInstructionSummary() {
-      const enabledNames = SUBJECT_LIST.filter((s) => Boolean(state.activeSubjects[s]));
-      const activeQs = getActiveQuestions();
-      activeSubjectsText.textContent = enabledNames.length > 0 ? enabledNames.join(', ') : 'Tidak ada mapel aktif';
-      totalQuestionsInfo.textContent = `${activeQs.length} Soal`;
+    function buildProgressSnapshot() {
+      return {
+        username: state.username,
+        studentName: state.studentName,
+        activeSubjects: Object.assign({}, state.activeSubjects),
+        questions: state.questions,
+        currentIndex: state.currentIndex,
+        answers: Object.assign({}, state.answers),
+        remainingSeconds: state.remainingSeconds,
+        elapsedSeconds: state.elapsedSeconds,
+        cheatStatus: state.cheatStatus,
+        violationCount: state.violationCount,
+        violationLogs: [...state.violationLogs]
+      };
     }
 
-    // =========================================================================
-    // LOGIN & PENGATURAN MATA PELAJARAN
-    // =========================================================================
+    function saveProgressSnapshot() {
+      if (!state.username) return null;
+      const snap = buildProgressSnapshot();
+      try {
+        localStorage.setItem(STORAGE_PROGRESS_PREFIX + state.username, JSON.stringify(snap));
+      } catch (_) {}
+      return snap;
+    }
+
+    function clearProgressSnapshot(username) {
+      if (!username) return;
+      try {
+        localStorage.removeItem(STORAGE_PROGRESS_PREFIX + username);
+      } catch (_) {}
+      state.savedResumeData = null;
+    }
+
+    async function fetchStudentResumeProgress(username) {
+      let localSnap = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_PROGRESS_PREFIX + username);
+        if (raw) {
+          localSnap = JSON.parse(raw);
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getProgress&username=${encodeURIComponent(username)}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (data && data.success && data.statusUjian === 'Sedang Ujian' && data.progress && Array.isArray(data.progress.questions) && data.progress.questions.length > 0) {
+          return data.progress;
+        }
+      } catch (_) {}
+
+      if (localSnap && Array.isArray(localSnap.questions) && localSnap.questions.length > 0) {
+        return localSnap;
+      }
+      return null;
+    }
+
+    function updateInstructionSummary() {
+      const enabledNames = SUBJECT_LIST.filter((s) => Boolean(state.activeSubjects[s]));
+      activeSubjectsText.textContent = enabledNames.length > 0 ? enabledNames.join(', ') : 'Tidak ada mapel aktif';
+
+      if (state.savedResumeData && Array.isArray(state.savedResumeData.questions) && state.savedResumeData.questions.length > 0) {
+        totalQuestionsInfo.textContent = `${state.savedResumeData.questions.length} Soal (Lanjutan)`;
+        resumeNoticeBox.classList.remove('hidden');
+        startExamBtn.textContent = `Lanjutkan Ujian (Soal ${Number(state.savedResumeData.currentIndex || 0) + 1})`;
+      } else {
+        const activeQs = getActiveQuestions();
+        totalQuestionsInfo.textContent = `${activeQs.length} Soal`;
+        resumeNoticeBox.classList.add('hidden');
+        startExamBtn.textContent = 'Mulai Ujian';
+      }
+    }
+
     togglePasswordBtn.addEventListener('click', () => {
       const isPwd = passwordInput.type === 'password';
       passwordInput.type = isPwd ? 'text' : 'password';
@@ -1047,6 +939,7 @@
         const data = await res.json();
         if (data && data.success && data.subjects) {
           state.activeSubjects = Object.assign({}, state.activeSubjects, data.subjects);
+          saveSubjectsLocal(state.activeSubjects);
         }
       } catch (_) {}
     }
@@ -1072,8 +965,9 @@
           state.isAdmin = Boolean(result.isAdmin || state.username === 'GURU');
           if (result.subjects) {
             state.activeSubjects = Object.assign({}, state.activeSubjects, result.subjects);
+            saveSubjectsLocal(state.activeSubjects);
           }
-          onLoginSuccess();
+          await onLoginSuccess();
           return;
         }
 
@@ -1083,7 +977,7 @@
           state.studentName = localAcc.namaSiswa;
           state.isAdmin = username === 'GURU';
           await fetchRemoteConfig();
-          onLoginSuccess();
+          await onLoginSuccess();
         } else {
           loginError.textContent = (result && result.message) || 'Username atau Password tidak ditemukan pada Sheet 1.';
           loginError.classList.remove('hidden');
@@ -1094,7 +988,7 @@
           state.username = username;
           state.studentName = localAcc.namaSiswa;
           state.isAdmin = username === 'GURU';
-          onLoginSuccess();
+          await onLoginSuccess();
         } else {
           loginError.textContent = 'Username atau Password tidak cocok dengan data Sheet 1.';
           loginError.classList.remove('hidden');
@@ -1105,7 +999,7 @@
       }
     });
 
-    function onLoginSuccess() {
+    async function onLoginSuccess() {
       if (state.isAdmin) {
         renderSubjectToggles();
         showView('admin');
@@ -1113,6 +1007,7 @@
         clearInterval(state.trackingPollInterval);
         state.trackingPollInterval = setInterval(loadLiveTracking, 8000);
       } else {
+        state.savedResumeData = await fetchStudentResumeProgress(state.username);
         welcomeStudentTitle.textContent = `Selamat Datang, ${state.studentName}`;
         updateInstructionSummary();
         instructionWarning.classList.add('hidden');
@@ -1142,6 +1037,7 @@
         updated[cb.dataset.subj] = cb.checked;
       });
       state.activeSubjects = Object.assign({}, state.activeSubjects, updated);
+      saveSubjectsLocal(state.activeSubjects);
       adminSaveStatus.textContent = 'Menyimpan...';
 
       try {
@@ -1215,6 +1111,10 @@
     refreshTrackingBtn.addEventListener('click', loadLiveTracking);
 
     function resetToLogin() {
+      if (state.examActive) {
+        saveProgressSnapshot();
+        recordTracking({ statusUjian: 'Sedang Ujian' });
+      }
       clearInterval(state.trackingPollInterval);
       clearInterval(state.timerInterval);
       clearInterval(state.heartbeatInterval);
@@ -1226,10 +1126,8 @@
     logoutBtn.addEventListener('click', resetToLogin);
     adminLogoutBtn.addEventListener('click', resetToLogin);
 
-    // =========================================================================
-    // LIVE TRACKING HEARTBEAT
-    // =========================================================================
     function recordTracking(extra = {}) {
+      const snap = saveProgressSnapshot();
       const payload = {
         username: state.username,
         namaSiswa: state.studentName,
@@ -1237,6 +1135,7 @@
         sisaWaktu: formatTime(state.remainingSeconds),
         jumlahPeringatan: state.violationCount,
         statusKecurangan: state.cheatStatus,
+        progressJson: state.examActive && snap ? JSON.stringify(snap) : '',
         timestamp: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
         ...extra
       };
@@ -1253,29 +1152,39 @@
       }).catch(() => {});
     }
 
-    // =========================================================================
-    // MULAI UJIAN, PENGACAKAN & BATAS MINIMAL 50 MENIT
-    // =========================================================================
     startExamBtn.addEventListener('click', () => {
-      const activePool = getActiveQuestions();
-      if (activePool.length === 0) {
-        instructionWarning.textContent = 'Belum ada mata pelajaran yang diaktifkan oleh Guru.';
-        instructionWarning.classList.remove('hidden');
-        return;
+      const resume = state.savedResumeData;
+      if (resume && Array.isArray(resume.questions) && resume.questions.length > 0) {
+        state.questions = resume.questions;
+        state.currentIndex = Math.min(Math.max(0, Number(resume.currentIndex || 0)), state.questions.length - 1);
+        state.answers = Object.assign({}, resume.answers || {});
+        state.remainingSeconds = Number(resume.remainingSeconds ?? EXAM_DURATION_SECONDS);
+        state.elapsedSeconds = Number(resume.elapsedSeconds ?? 0);
+        state.cheatStatus = resume.cheatStatus || 'Aman';
+        state.violationCount = Number(resume.violationCount || 0);
+        state.violationLogs = Array.isArray(resume.violationLogs) ? [...resume.violationLogs] : [];
+      } else {
+        const activePool = getActiveQuestions();
+        if (activePool.length === 0) {
+          instructionWarning.textContent = 'Belum ada mata pelajaran yang diaktifkan oleh Guru.';
+          instructionWarning.classList.remove('hidden');
+          return;
+        }
+
+        state.questions = shuffleArray(activePool).map((q) => ({
+          ...q,
+          shuffledOptions: shuffleArray(q.options)
+        }));
+        state.currentIndex = 0;
+        state.answers = {};
+        state.remainingSeconds = EXAM_DURATION_SECONDS;
+        state.elapsedSeconds = 0;
+        state.cheatStatus = 'Aman';
+        state.violationCount = 0;
+        state.violationLogs = [];
       }
 
-      state.questions = shuffleArray(activePool).map((q) => ({
-        ...q,
-        shuffledOptions: shuffleArray(q.options)
-      }));
-      state.currentIndex = 0;
-      state.answers = {};
-      state.remainingSeconds = EXAM_DURATION_SECONDS;
-      state.elapsedSeconds = 0;
       state.examActive = true;
-      state.cheatStatus = 'Aman';
-      state.violationCount = 0;
-      state.violationLogs = [];
       state.lastViolationTime = 0;
 
       cheatWarningBanner.classList.add('hidden');
@@ -1318,6 +1227,10 @@
         state.elapsedSeconds += 1;
         timerDisplay.textContent = formatTime(state.remainingSeconds);
 
+        if (state.elapsedSeconds % 3 === 0) {
+          saveProgressSnapshot();
+        }
+
         if (state.remainingSeconds <= 300) {
           timerDisplay.classList.remove('text-emerald-400');
           timerDisplay.classList.add('text-rose-400');
@@ -1334,9 +1247,6 @@
       }, 1000);
     }
 
-    // =========================================================================
-    // SATU SOAL PER HALAMAN
-    // =========================================================================
     function renderQuestion() {
       const total = state.questions.length;
       const q = state.questions[state.currentIndex];
@@ -1367,6 +1277,7 @@
 
         btn.addEventListener('click', () => {
           state.answers[q.id] = opt;
+          saveProgressSnapshot();
           renderQuestion();
         });
 
@@ -1382,6 +1293,7 @@
     prevBtn.addEventListener('click', () => {
       if (state.currentIndex > 0) {
         state.currentIndex -= 1;
+        saveProgressSnapshot();
         renderQuestion();
       }
     });
@@ -1389,6 +1301,7 @@
     nextBtn.addEventListener('click', () => {
       if (state.currentIndex < state.questions.length - 1) {
         state.currentIndex += 1;
+        saveProgressSnapshot();
         renderQuestion();
       }
     });
@@ -1404,9 +1317,6 @@
       finishExam('');
     });
 
-    // =========================================================================
-    // PERINGATAN TERUS-MENERUS TANPA MENGELUARKAN PESERTA
-    // =========================================================================
     function issueContinuousWarning(reason) {
       if (!state.examActive) return;
 
@@ -1432,13 +1342,24 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (state.examActive && document.hidden) {
+      if (!state.examActive) return;
+      if (document.hidden) {
+        saveProgressSnapshot();
         issueContinuousWarning('Keluar / Pindah Tab / Minimize Layar');
+      } else {
+        saveProgressSnapshot();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (state.examActive) {
+        saveProgressSnapshot();
       }
     });
 
     window.addEventListener('blur', () => {
       if (state.examActive) {
+        saveProgressSnapshot();
         setTimeout(() => {
           if (state.examActive && !document.hasFocus()) {
             issueContinuousWarning('Jendela Ujian Kehilangan Fokus / Pindah Aplikasi');
@@ -1484,9 +1405,6 @@
       }
     });
 
-    // =========================================================================
-    // SELESAI UJIAN, TAMPILKAN HASIL & KIRIM KE SHEET 2
-    // =========================================================================
     async function finishExam(overrideReason = '') {
       if (!state.examActive) return;
       state.examActive = false;
@@ -1532,6 +1450,7 @@
       }
 
       showView('result');
+      clearProgressSnapshot(state.username);
 
       const payload = {
         timestamp,
@@ -1542,7 +1461,8 @@
         nilaiAkhir,
         jumlahPeringatan: state.violationCount,
         sisaWaktu: formatTime(state.remainingSeconds),
-        statusKecurangan: state.cheatStatus
+        statusKecurangan: state.cheatStatus,
+        progressJson: ''
       };
 
       recordTracking({
